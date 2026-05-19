@@ -1,1239 +1,1172 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="it">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gramática 4º ESO</title>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<title>Italiano A1+ — Al dente 1</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #F5F2EB;
-    --ink: #1A1714;
-    --ink-muted: #6B6560;
-    --accent: #C84B2F;
-    --accent2: #2F5FC8;
-    --accent3: #2E8B57;
-    --card: #FFFFFF;
-    --border: rgba(26,23,20,0.12);
-    --purple: #6B4EBB;
-    --amber: #C8862F;
-  }
-
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-
-  body {
-    font-family: 'DM Sans', sans-serif;
-    background: var(--bg);
-    color: var(--ink);
-    min-height: 100vh;
-  }
-
-  /* HEADER */
-  header {
-    padding: 3rem 2rem 2rem;
-    max-width: 900px;
-    margin: 0 auto;
-    position: relative;
-  }
-  .header-label {
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 0.75rem;
-  }
-  header h1 {
-    font-family: 'Fraunces', serif;
-    font-size: clamp(2.2rem, 6vw, 4rem);
-    font-weight: 700;
-    line-height: 1.05;
-    color: var(--ink);
-  }
-  header h1 em {
-    font-style: italic;
-    color: var(--accent);
-  }
-  header p {
-    margin-top: 1rem;
-    font-size: 1rem;
-    color: var(--ink-muted);
-    max-width: 480px;
-    line-height: 1.6;
-  }
-  .score-badge {
-    position: absolute;
-    top: 3rem;
-    right: 2rem;
-    background: var(--ink);
-    color: var(--bg);
-    border-radius: 50%;
-    width: 72px;
-    height: 72px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-family: 'Fraunces', serif;
-    font-size: 1.5rem;
-    font-weight: 700;
-    line-height: 1;
-  }
-  .score-badge span {
-    font-family: 'DM Sans', sans-serif;
-    font-size: 10px;
-    font-weight: 400;
-    opacity: 0.6;
-    margin-top: 2px;
-  }
-
-  /* NAV TABS */
-  .tabs-wrap {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 0 2rem;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-  .tabs-wrap::-webkit-scrollbar { display: none; }
-  .tabs {
-    display: flex;
-    gap: 4px;
-    border-bottom: 1.5px solid var(--border);
-    padding-bottom: 0;
-    white-space: nowrap;
-  }
-  .tab {
-    padding: 0.6rem 1.25rem;
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--ink-muted);
-    cursor: pointer;
-    border: none;
-    background: none;
-    font-family: 'DM Sans', sans-serif;
-    border-bottom: 2px solid transparent;
-    margin-bottom: -1.5px;
-    transition: color 0.15s;
-  }
-  .tab:hover { color: var(--ink); }
-  .tab.active {
-    color: var(--accent);
-    border-bottom-color: var(--accent);
-  }
-
-  /* MAIN */
-  main {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 2rem;
-  }
-
-  .section { display: none; animation: fadeIn 0.25s ease; }
-  .section.visible { display: block; }
-  @keyframes fadeIn { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:translateY(0); } }
-
-  .section-intro {
-    font-family: 'Fraunces', serif;
-    font-size: 1.1rem;
-    font-style: italic;
-    color: var(--ink-muted);
-    margin-bottom: 2rem;
-    padding-bottom: 2rem;
-    border-bottom: 1px solid var(--border);
-    line-height: 1.6;
-  }
-
-  /* CARDS */
-  .grid { display: grid; gap: 1rem; grid-template-columns: 1fr 1fr; }
-  @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
-
-  .card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 1.25rem;
-    position: relative;
-    overflow: hidden;
-    transition: box-shadow 0.2s, transform 0.2s;
-  }
-  .card:hover { box-shadow: 0 4px 24px rgba(0,0,0,0.08); transform: translateY(-2px); }
-  .card-tag {
-    display: inline-block;
-    font-size: 10px;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    padding: 3px 9px;
-    border-radius: 20px;
-    margin-bottom: 0.6rem;
-  }
-  .card h3 {
-    font-family: 'Fraunces', serif;
-    font-size: 1.1rem;
-    font-weight: 700;
-    margin-bottom: 0.5rem;
-    color: var(--ink);
-  }
-  .card p { font-size: 13.5px; color: var(--ink-muted); line-height: 1.65; }
-
-  .example {
-    margin-top: 0.75rem;
-    padding: 0.65rem 0.9rem;
-    border-radius: 8px;
-    font-size: 13px;
-    line-height: 1.6;
-  }
-  .example-label {
-    font-size: 10px;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    display: block;
-    margin-bottom: 4px;
-    opacity: 0.7;
-  }
-  .tip {
-    margin-top: 0.75rem;
-    padding: 0.65rem 0.75rem 0.65rem 1rem;
-    border-left: 3px solid var(--accent);
-    font-size: 13px;
-    color: var(--ink-muted);
-    line-height: 1.6;
-  }
-  .tip strong { color: var(--ink); }
-
-  .full { grid-column: 1 / -1; }
-
-  /* COLOR THEMES PER SECTION */
-  .purple .card-tag { background: #EDE8F9; color: #4A32A0; }
-  .purple .example { background: #EDE8F9; color: #4A32A0; }
-  .purple .example-label { color: #6B4EBB; }
-
-  .coral .card-tag { background: #FAEAE6; color: #A33420; }
-  .coral .example { background: #FAEAE6; color: #A33420; }
-  .coral .example-label { color: #C84B2F; }
-
-  .blue .card-tag { background: #E6EEF9; color: #1D3E8C; }
-  .blue .example { background: #E6EEF9; color: #1D3E8C; }
-  .blue .example-label { color: #2F5FC8; }
-
-  .green .card-tag { background: #E4F3EB; color: #1C5E3A; }
-  .green .example { background: #E4F3EB; color: #1C5E3A; }
-  .green .example-label { color: #2E8B57; }
-
-  .amber .card-tag { background: #FBF0E0; color: #8A5B14; }
-  .amber .example { background: #FBF0E0; color: #8A5B14; }
-  .amber .example-label { color: #C8862F; }
-
-  /* QUIZ */
-  .quiz-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 2rem;
-    margin-bottom: 1rem;
-  }
-  .quiz-progress {
-    display: flex;
-    gap: 4px;
-    margin-bottom: 1.5rem;
-  }
-  .quiz-dot {
-    height: 4px;
-    flex: 1;
-    border-radius: 4px;
-    background: var(--border);
-    transition: background 0.3s;
-  }
-  .quiz-dot.done { background: var(--accent3); }
-  .quiz-dot.active { background: var(--accent); }
-
-  .quiz-q {
-    font-family: 'Fraunces', serif;
-    font-size: 1.2rem;
-    font-weight: 700;
-    margin-bottom: 0.4rem;
-    line-height: 1.4;
-  }
-  .quiz-context {
-    font-size: 13px;
-    color: var(--ink-muted);
-    margin-bottom: 1.25rem;
-    font-style: italic;
-  }
-  .options { display: grid; gap: 0.5rem; }
-  .option {
-    padding: 0.75rem 1rem;
-    border: 1.5px solid var(--border);
-    border-radius: 10px;
-    font-size: 14px;
-    font-family: 'DM Sans', sans-serif;
-    background: transparent;
-    color: var(--ink);
-    cursor: pointer;
-    text-align: left;
-    transition: all 0.15s;
-  }
-  .option:hover { border-color: var(--accent); background: #FFF5F3; }
-  .option.correct { border-color: var(--accent3); background: #E4F3EB; color: #1C5E3A; pointer-events: none; }
-  .option.wrong   { border-color: var(--accent); background: #FAEAE6; color: #A33420; pointer-events: none; }
-  .option.disabled { pointer-events: none; opacity: 0.5; }
-  .feedback {
-    margin-top: 1rem;
-    padding: 0.75rem 1rem;
-    border-radius: 10px;
-    font-size: 14px;
-    line-height: 1.6;
-    display: none;
-  }
-  .feedback.show { display: block; }
-  .feedback.ok { background: #E4F3EB; color: #1C5E3A; }
-  .feedback.ko { background: #FAEAE6; color: #A33420; }
-
-  .quiz-nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: 1.25rem;
-  }
-  .quiz-counter { font-size: 13px; color: var(--ink-muted); }
-  .btn-next {
-    padding: 0.6rem 1.5rem;
-    background: var(--ink);
-    color: var(--bg);
-    border: none;
-    border-radius: 8px;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 14px;
-    font-weight: 500;
-    cursor: pointer;
-    display: none;
-    transition: opacity 0.15s;
-  }
-  .btn-next:hover { opacity: 0.8; }
-  .btn-next.show { display: block; }
-
-  .result-box {
-    text-align: center;
-    padding: 3rem 2rem;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    display: none;
-  }
-  .result-box.show { display: block; }
-  .result-box .big {
-    font-family: 'Fraunces', serif;
-    font-size: 5rem;
-    font-weight: 700;
-    color: var(--accent);
-    line-height: 1;
-  }
-  .result-box p { font-size: 1rem; color: var(--ink-muted); margin-top: 1rem; line-height: 1.6; }
-  .btn-retry {
-    margin-top: 1.5rem;
-    padding: 0.75rem 2rem;
-    border: 1.5px solid var(--ink);
-    border-radius: 10px;
-    background: transparent;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 14px;
-    font-weight: 500;
-    cursor: pointer;
-    transition: all 0.15s;
-    color: var(--ink);
-  }
-  .btn-retry:hover { background: var(--ink); color: var(--bg); }
-
-  /* ANÁLISIS SINTÁCTICO */
-  .analizador {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 2rem;
-    margin-bottom: 1rem;
-  }
-  .analizador label {
-    display: block;
-    font-size: 13px;
-    font-weight: 500;
-    margin-bottom: 0.5rem;
-    color: var(--ink-muted);
-  }
-  .oracion-select {
-    width: 100%;
-    padding: 0.75rem 1rem;
-    border: 1.5px solid var(--border);
-    border-radius: 10px;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 15px;
-    color: var(--ink);
-    background: var(--bg);
-    margin-bottom: 1rem;
-    cursor: pointer;
-  }
-  .btn-analizar {
-    padding: 0.7rem 1.75rem;
-    background: var(--accent);
-    color: white;
-    border: none;
-    border-radius: 10px;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 14px;
-    font-weight: 500;
-    cursor: pointer;
-    transition: opacity 0.15s;
-  }
-  .btn-analizar:hover { opacity: 0.85; }
-
-  .analysis-result {
-    margin-top: 1.5rem;
-    display: none;
-    animation: fadeIn 0.3s ease;
-  }
-  .analysis-result.show { display: block; }
-
-  .oracion-display {
-    font-family: 'Fraunces', serif;
-    font-size: 1.15rem;
-    margin-bottom: 1.25rem;
-    line-height: 1.8;
-  }
-  .oracion-display .chunk {
-    display: inline-block;
-    margin: 2px;
-    padding: 2px 8px;
-    border-radius: 6px;
-    cursor: default;
-    transition: all 0.15s;
-  }
-  .chunk-sujeto    { background: #E6EEF9; color: #1D3E8C; border-bottom: 2px solid #2F5FC8; }
-  .chunk-verbo     { background: #FAEAE6; color: #A33420; border-bottom: 2px solid #C84B2F; }
-  .chunk-cd        { background: #E4F3EB; color: #1C5E3A; border-bottom: 2px solid #2E8B57; }
-  .chunk-ci        { background: #FBF0E0; color: #8A5B14; border-bottom: 2px solid #C8862F; }
-  .chunk-cc        { background: #EDE8F9; color: #4A32A0; border-bottom: 2px solid #6B4EBB; }
-  .chunk-atributo  { background: #FAEAE6; color: #A33420; border-bottom: 2px dashed #C84B2F; }
-  .chunk-pred      { background: #FBF0E0; color: #8A5B14; border-bottom: 2px dashed #C8862F; }
-  .chunk-cr        { background: #EDE8F9; color: #4A32A0; border-bottom: 2px dashed #6B4EBB; }
-
-  .leyenda {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 1rem;
-  }
-  .leyenda-item {
-    font-size: 12px;
-    font-weight: 500;
-    padding: 3px 10px;
-    border-radius: 20px;
-    display: flex;
-    align-items: center;
-    gap: 5px;
-  }
-  .dot { width: 8px; height: 8px; border-radius: 50%; }
-
-  .funcion-list { display: grid; gap: 0.5rem; }
-  .funcion-row {
-    display: flex;
-    gap: 0.75rem;
-    align-items: flex-start;
-    padding: 0.5rem 0;
-    border-bottom: 1px solid var(--border);
-    font-size: 13.5px;
-  }
-  .funcion-row:last-child { border-bottom: none; }
-  .funcion-label {
-    font-weight: 500;
-    min-width: 100px;
-    font-size: 12px;
-  }
-  .funcion-text { color: var(--ink-muted); line-height: 1.5; }
-
-  /* RESUMEN FINAL */
-  .table-wrap { overflow-x: auto; }
-  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-  th {
-    background: var(--ink);
-    color: var(--bg);
-    padding: 0.6rem 0.75rem;
-    text-align: left;
-    font-weight: 500;
-    font-size: 12px;
-    letter-spacing: 0.04em;
-  }
-  td {
-    padding: 0.55rem 0.75rem;
-    border-bottom: 1px solid var(--border);
-    color: var(--ink);
-    vertical-align: top;
-    line-height: 1.5;
-  }
-  tr:last-child td { border-bottom: none; }
-  tr:nth-child(even) td { background: rgba(0,0,0,0.02); }
-
-  footer {
-    text-align: center;
-    padding: 2rem;
-    font-size: 12px;
-    color: var(--ink-muted);
-    max-width: 900px;
-    margin: 0 auto;
-    border-top: 1px solid var(--border);
-  }
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#F7F5F0;--surf:#fff;--acc:#2D5A3D;--accl:#E8F0EB;--txt:#1A1A1A;--mut:#6B6B6B;--bdr:rgba(0,0,0,0.1);--ok:#155724;--okb:#D4EDDA;--no:#A32D2D;--nob:#F8D7DA;--r:12px}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--txt);min-height:100vh}
+header{background:var(--acc);color:#fff;padding:1.5rem;text-align:center}
+header h1{font-family:'DM Serif Display',serif;font-size:1.8rem;font-weight:400;margin-bottom:2px}
+header p{font-size:11px;opacity:.7;letter-spacing:.08em;text-transform:uppercase}
+nav{display:flex;gap:4px;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--bdr);background:var(--surf);position:sticky;top:0;z-index:10}
+nav button{padding:5px 12px;border:1px solid var(--bdr);border-radius:20px;font-size:12px;cursor:pointer;background:var(--surf);color:var(--mut);font-family:'DM Sans',sans-serif;transition:all .15s;white-space:nowrap}
+nav button.on{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:500}
+main{max-width:760px;margin:0 auto;padding:1.5rem 1rem 4rem}
+.sec{display:none}.sec.on{display:block}
+.card{background:var(--surf);border:1px solid var(--bdr);border-radius:var(--r);padding:16px;margin-bottom:12px}
+.stitle{font-size:11px;font-weight:500;color:var(--mut);text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px}
+.rule-box{background:var(--accl);border-left:3px solid var(--acc);border-radius:0 8px 8px 0;padding:10px 14px;margin-bottom:10px;font-size:13px;line-height:1.8;color:var(--txt)}
+.rule-box strong{color:var(--acc)}
+.grid3{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:20px;font-weight:500}
+.tirr{background:#FFF3CD;color:#7D5A00}.tare{background:#D1ECF1;color:#0C5460}.tere{background:#D4EDDA;color:#155724}.tire{background:#E2D9F3;color:#4A2C80}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;padding:7px 8px;font-weight:500;font-size:11px;color:var(--mut);border-bottom:1px solid var(--bdr)}
+td{padding:7px 8px;border-bottom:1px solid var(--bdr);color:var(--txt)}
+tr:last-child td{border-bottom:none}
+.conj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.conj-cell{background:var(--bg);border-radius:8px;padding:9px}
+.conj-pro{font-size:11px;color:var(--mut)}.conj-v{font-weight:500;font-size:14px;color:var(--txt)}
+.vsel{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:12px}
+.vsel button{padding:4px 11px;border:1px solid var(--bdr);border-radius:20px;font-size:12px;cursor:pointer;background:var(--surf);color:var(--mut);font-family:'DM Sans',sans-serif}
+.vsel button.on{background:var(--accl);color:var(--acc);border-color:var(--acc);font-weight:500}
+.quiz-q{font-size:16px;font-weight:500;text-align:center;margin-bottom:14px;line-height:1.4;color:var(--txt)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.opt{padding:10px 12px;border:1px solid var(--bdr);border-radius:8px;cursor:pointer;font-size:13px;font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--txt);text-align:left;transition:all .15s}
+.opt:hover{background:var(--accl);border-color:var(--acc)}
+.opt.ok{background:var(--okb);border-color:var(--ok);color:var(--ok);font-weight:500}
+.opt.no{background:var(--nob);border-color:var(--no);color:var(--no)}
+.fb{min-height:20px;text-align:center;font-size:13px;font-weight:500;margin-bottom:10px}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+.btn{padding:8px 20px;border:1px solid var(--bdr);border-radius:8px;cursor:pointer;font-size:13px;font-family:'DM Sans',sans-serif;background:var(--surf);color:var(--txt);transition:all .15s}
+.btn:hover{background:var(--bg)}
+.prog{height:3px;background:var(--bdr);border-radius:2px;margin-bottom:14px;overflow:hidden}
+.prog-f{height:3px;background:var(--acc);border-radius:2px;transition:width .3s}
+.srow{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-bottom:8px}
+.fill-row{display:flex;align-items:center;gap:6px;font-size:14px;margin-bottom:10px;flex-wrap:wrap;color:var(--txt)}
+.fill-in{border:1px solid var(--bdr);border-radius:8px;padding:5px 9px;font-size:14px;font-family:'DM Sans',sans-serif;width:120px;background:var(--bg);color:var(--txt);outline:none}
+.fill-in.ok{border-color:var(--ok);background:var(--okb);color:var(--ok)}
+.fill-in.no{border-color:var(--no);background:var(--nob);color:var(--no)}
+.mc{background:var(--bg);border-radius:8px;padding:10px;text-align:center}
+.mc-it{font-size:14px;font-weight:500;color:var(--txt)}.mc-es{font-size:12px;color:var(--mut);margin-top:2px}.mc-ex{font-size:12px;color:var(--mut);font-style:italic;margin-top:4px;line-height:1.4}
+.done{text-align:center;padding:28px}.done-n{font-size:36px;font-weight:500;color:var(--acc)}.done-l{color:var(--mut);font-size:13px;margin-bottom:16px}
+.flip-wrap{cursor:pointer;perspective:700px;margin-bottom:16px}
+.flip-inner{transition:transform .4s;transform-style:preserve-3d;position:relative;min-height:110px}
+.flip-wrap.flipped .flip-inner{transform:rotateY(180deg)}
+.flip-f,.flip-b{backface-visibility:hidden;padding:20px;border-radius:var(--r);border:1px solid var(--bdr);background:var(--surf);display:flex;align-items:center;justify-content:center;flex-direction:column;min-height:110px;text-align:center}
+.flip-b{transform:rotateY(180deg);position:absolute;top:0;left:0;right:0;background:var(--accl)}
+.flash-nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.flash-cats{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.flash-cat{padding:4px 12px;border:1px solid var(--bdr);border-radius:20px;font-size:12px;cursor:pointer;background:var(--surf);color:var(--mut);font-family:'DM Sans',sans-serif}
+.flash-cat.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.ovr{overflow-x:auto}
+.badge{display:inline-block;font-size:10px;padding:1px 7px;border-radius:20px;background:#FFF3CD;color:#7D5A00;margin-left:4px;vertical-align:middle}
 </style>
 </head>
 <body>
-
 <header>
-  <div class="header-label">4º ESO · Lengua Castellana</div>
-  <h1>Gramática<br><em>interactiva</em></h1>
-  <p>Morfología, sintaxis, subordinadas y más. Aprende con ejemplos claros y pon a prueba tus conocimientos.</p>
-  <div class="score-badge" id="scoreBadge">0<span>puntos</span></div>
+  <h1>Italiano A1+</h1>
+  <p>Al dente 1 · Grammatica completa con esercizi interattivi</p>
 </header>
-
-<div class="tabs-wrap">
-  <div class="tabs">
-    <button class="tab active" onclick="showSection('morfologia',this)">Morfología</button>
-    <button class="tab" onclick="showSection('sintaxis',this)">Sintaxis</button>
-    <button class="tab" onclick="showSection('subordinadas',this)">Subordinadas</button>
-    <button class="tab" onclick="showSection('perifrastica',this)">Perífrasis</button>
-    <button class="tab" onclick="showSection('semantica',this)">Semántica</button>
-    <button class="tab" onclick="showSection('figuras',this)">Figuras retóricas</button>
-    <button class="tab" onclick="showSection('analisis',this)">Analizador</button>
-    <button class="tab" onclick="showSection('quiz',this)">Quiz ✦</button>
-  </div>
-</div>
-
-<main>
-
-<!-- MORFOLOGÍA -->
-<div id="morfologia" class="section visible">
-  <p class="section-intro">La morfología estudia las clases de palabras y cómo se forman. En 4º ESO debes saber identificar cada categoría y sus características.</p>
-  <div class="grid purple">
-    <div class="card">
-      <span class="card-tag">Sustantivo</span>
-      <h3>Nombra la realidad</h3>
-      <p>Personas, animales, lugares o ideas. Tiene género y número. Puede ser común/propio, concreto/abstracto, individual/colectivo.</p>
-      <div class="example"><span class="example-label">Ejemplos</span>el <strong>perro</strong> · la <strong>ciudad</strong> · la <strong>libertad</strong> · la <strong>bandada</strong></div>
-    </div>
-    <div class="card">
-      <span class="card-tag">Adjetivo</span>
-      <h3>Describe o especifica</h3>
-      <p>Acompaña al sustantivo. Concuerda en género y número. Puede ser calificativo (describe) o determinativo (especifica).</p>
-      <div class="example"><span class="example-label">Ejemplos</span>perro <strong>grande</strong> · la <strong>tercera</strong> vez · libro <strong>azul</strong></div>
-    </div>
-    <div class="card">
-      <span class="card-tag">Verbo</span>
-      <h3>Expresa acción o estado</h3>
-      <p>Tiene persona, número, tiempo, modo y aspecto. Tipos: copulativos (ser, estar, parecer) y predicativos (el resto).</p>
-      <div class="example"><span class="example-label">Ejemplos</span>Ella <strong>corre</strong> · Estoy <strong>cansado</strong> · Quiero que <strong>vengas</strong></div>
-    </div>
-    <div class="card">
-      <span class="card-tag">Pronombre</span>
-      <h3>Sustituye al sustantivo</h3>
-      <p>Evita repeticiones. Tipos: personal (yo, tú, él), relativo (que, quien), demostrativo (este, ese), indefinido (alguien).</p>
-      <div class="example"><span class="example-label">Ejemplos</span><strong>Ella</strong> llegó · El libro <strong>que</strong> leí · <strong>Alguien</strong> llamó</div>
-    </div>
-    <div class="card">
-      <span class="card-tag">Determinante</span>
-      <h3>Presenta al sustantivo</h3>
-      <p>Introduce el nombre e indica si es conocido (artículo), a quién pertenece (posesivo), o a cuál nos referimos (demostrativo).</p>
-      <div class="example"><span class="example-label">Ejemplos</span><strong>El</strong> gato · <strong>mi</strong> libro · <strong>este</strong> chico · <strong>tres</strong> días</div>
-    </div>
-    <div class="card">
-      <span class="card-tag">Adverbio</span>
-      <h3>Invariable y modificador</h3>
-      <p>Modifica al verbo, adjetivo u otro adverbio. No cambia ni en género ni en número. Indica lugar, tiempo, modo, cantidad, afirmación o negación.</p>
-      <div class="example"><span class="example-label">Ejemplos</span>Vive <strong>cerca</strong> · Llega <strong>tarde</strong> · Habla <strong>muy</strong> bien</div>
-    </div>
-    <div class="card">
-      <span class="card-tag">Preposición</span>
-      <h3>Une palabras</h3>
-      <p>Palabra invariable que conecta dos elementos dentro de la oración. Las más comunes: a, ante, bajo, con, contra, de, desde, en, entre, hacia, hasta, para, por, según, sin, sobre, tras.</p>
-      <div class="example"><span class="example-label">Ejemplos</span>Voy <strong>a</strong> Madrid · Salgo <strong>de</strong> casa · Hablo <strong>con</strong> ella</div>
-    </div>
-    <div class="card">
-      <span class="card-tag">Conjunción</span>
-      <h3>Une oraciones</h3>
-      <p>Coordinadas: y, pero, o, sino, pues. Subordinadas: que, porque, cuando, si, aunque, para que...</p>
-      <div class="example"><span class="example-label">Ejemplos</span>Llueve <strong>pero</strong> salgo · Estudia <strong>para que</strong> apruebes</div>
-    </div>
-    <div class="card full">
-      <span class="card-tag">Formación de palabras</span>
-      <h3>Prefijos, lexemas y sufijos</h3>
-      <p>Toda palabra se puede analizar morfológicamente: <strong>prefijo</strong> (delante, cambia el significado) + <strong>lexema</strong> (raíz, da el significado base) + <strong>sufijo</strong> (detrás, modifica o crea nuevas palabras).</p>
-      <div class="example"><span class="example-label">Ejemplos</span>
-        <strong>des</strong>·<strong>agrad</strong>·<strong>able</strong> → desagradable &nbsp;|&nbsp;
-        <strong>re</strong>·<strong>escrib</strong>·<strong>ir</strong> → reescribir &nbsp;|&nbsp;
-        <strong>panad</strong>·<strong>ero</strong> → panadero
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- SINTAXIS -->
-<div id="sintaxis" class="section">
-  <p class="section-intro">La sintaxis analiza la función de cada palabra dentro de la oración. Necesitas identificar el sujeto, el predicado y todos los complementos del verbo.</p>
-  <div class="grid coral">
-    <div class="card full">
-      <span class="card-tag">Estructura básica</span>
-      <h3>Sujeto y Predicado</h3>
-      <p>Toda oración tiene dos partes. El <strong>sujeto</strong> (SN) es quien realiza la acción. El <strong>predicado</strong> (SV) es lo que se dice del sujeto, y su núcleo es siempre el verbo.</p>
-      <div class="example">
-        <span class="example-label">Ejemplo</span>
-        <span style="background:#E6EEF9; color:#1D3E8C; padding:1px 6px; border-radius:4px;">[La profesora]</span><small style="color:#2F5FC8; font-size:11px; margin-right:6px;"> Sujeto</small>
-        <span style="background:#FAEAE6; color:#A33420; padding:1px 6px; border-radius:4px;">[explica la lección en clase]</span><small style="color:#C84B2F; font-size:11px;"> Predicado</small>
-      </div>
-      <div class="tip"><strong>Truco del sujeto:</strong> Haz concordar el verbo en plural. Si cambia → eso era el sujeto. "La profesora explica" → "Las profesoras explican" ✓</div>
-    </div>
-    <div class="card">
-      <span class="card-tag">CD</span>
-      <h3>Complemento Directo</h3>
-      <p>Recibe la acción directamente del verbo. Pregunta: ¿<em>qué</em>? ¿<em>a quién</em>?</p>
-      <div class="example"><span class="example-label">Cómo identificarlo</span>Se sustituye por <strong>lo / la / los / las</strong><br>"Compré <u>pan</u>" → "Lo compré" ✓</div>
-    </div>
-    <div class="card">
-      <span class="card-tag">CI</span>
-      <h3>Complemento Indirecto</h3>
-      <p>Indica a quién beneficia o perjudica la acción. Pregunta: ¿<em>a quién</em>? ¿<em>para quién</em>?</p>
-      <div class="example"><span class="example-label">Cómo identificarlo</span>Se sustituye por <strong>le / les</strong><br>"Di flores <u>a mi madre</u>" → "Le di flores" ✓</div>
-    </div>
-    <div class="card">
-      <span class="card-tag">CC</span>
-      <h3>Complemento Circunstancial</h3>
-      <p>Indica las circunstancias de la acción. Tipos: lugar, tiempo, modo, cantidad, causa, finalidad, compañía...</p>
-      <div class="example"><span class="example-label">Ejemplos</span>Vive <u>en Madrid</u> (lugar) · Llegó <u>tarde</u> (tiempo) · Habló <u>con calma</u> (modo)</div>
-    </div>
-    <div class="card">
-      <span class="card-tag">CR</span>
-      <h3>Complemento de Régimen</h3>
-      <p>Va con una preposición que exige el propio verbo. No se puede eliminar sin que la oración pierda sentido.</p>
-      <div class="example"><span class="example-label">Ejemplos</span>Confío <u>en ti</u> · Me alegro <u>de verte</u> · Pienso <u>en ella</u></div>
-    </div>
-    <div class="card">
-      <span class="card-tag">Atributo</span>
-      <h3>Atributo</h3>
-      <p>Solo con verbos copulativos (ser, estar, parecer). Describe al sujeto y se puede sustituir por <strong>lo</strong>.</p>
-      <div class="example"><span class="example-label">Ejemplos</span>Mi madre <u>es médica</u> → "Lo es" ✓ · Pareces <u>cansada</u> → "Lo pareces" ✓</div>
-    </div>
-    <div class="card">
-      <span class="card-tag">CPred</span>
-      <h3>Complemento Predicativo</h3>
-      <p>Describe al sujeto o al CD, pero con verbos no copulativos. Concuerda en género y número.</p>
-      <div class="example"><span class="example-label">Ejemplos</span>Ella llegó <u>cansada</u> (predic. de sujeto) · Lo encontré <u>dormido</u> (predic. de CD)</div>
-    </div>
-    <div class="card full">
-      <span class="card-tag">Resumen visual</span>
-      <h3>Mi madre regaló un libro a mi hermana con mucho cariño ayer</h3>
-      <div style="margin-top:0.75rem; line-height:2.2; font-size:15px;">
-        <span style="background:#E6EEF9;color:#1D3E8C;padding:2px 8px;border-radius:6px;margin:2px;">Mi madre</span><small style="color:#2F5FC8;font-size:11px;"> Sujeto</small>
-        <span style="background:#FAEAE6;color:#A33420;padding:2px 8px;border-radius:6px;margin:2px;">regaló</span><small style="color:#C84B2F;font-size:11px;"> Verbo</small>
-        <span style="background:#E4F3EB;color:#1C5E3A;padding:2px 8px;border-radius:6px;margin:2px;">un libro</span><small style="color:#2E8B57;font-size:11px;"> CD</small>
-        <span style="background:#FBF0E0;color:#8A5B14;padding:2px 8px;border-radius:6px;margin:2px;">a mi hermana</span><small style="color:#C8862F;font-size:11px;"> CI</small>
-        <span style="background:#EDE8F9;color:#4A32A0;padding:2px 8px;border-radius:6px;margin:2px;">con mucho cariño</span><small style="color:#6B4EBB;font-size:11px;"> CC modo</small>
-        <span style="background:#EDE8F9;color:#4A32A0;padding:2px 8px;border-radius:6px;margin:2px;">ayer</span><small style="color:#6B4EBB;font-size:11px;"> CC tiempo</small>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- SUBORDINADAS -->
-<div id="subordinadas" class="section">
-  <p class="section-intro">Las oraciones subordinadas dependen de una oración principal y funcionan dentro de ella como si fueran una parte de la misma. Hay tres tipos fundamentales.</p>
-  <div class="grid blue">
-    <div class="card full" style="border-left:4px solid #2F5FC8; border-radius:0 16px 16px 0;">
-      <span class="card-tag">Tipo 1</span>
-      <h3>Subordinadas sustantivas</h3>
-      <p>Funcionan como un sustantivo dentro de la oración principal: pueden ser sujeto, CD, CI, atributo... Se introducen con <em>que, si, quién</em> o infinitivos.</p>
-      <div class="example">
-        <span class="example-label">Ejemplos</span>
-        Quiero <strong>[que vengas]</strong> → "que vengas" = CD<br>
-        <strong>[Que estudies]</strong> es importante → "que estudies" = Sujeto<br>
-        No sé <strong>[si vendrá]</strong> → "si vendrá" = CD
-      </div>
-      <div class="tip"><strong>Truco:</strong> Sustitúyela por "eso" o "algo". Si funciona → es sustantiva. "Quiero <em>eso</em>" ✓</div>
-    </div>
-    <div class="card full" style="border-left:4px solid #2E8B57; border-radius:0 16px 16px 0;">
-      <span class="card-tag">Tipo 2</span>
-      <h3>Subordinadas adjetivas (de relativo)</h3>
-      <p>Funcionan como un adjetivo: modifican a un sustantivo llamado <strong>antecedente</strong>. Se introducen con pronombres relativos: <em>que, quien, cuyo, donde, cuando, como</em>.</p>
-      <div class="example">
-        <span class="example-label">Ejemplos</span>
-        El chico <strong>[que me prestó el libro]</strong> es de mi clase → antecedente: "el chico"<br>
-        La ciudad <strong>[donde nació]</strong> es preciosa → antecedente: "la ciudad"<br>
-        El profesor <strong>[cuyo libro leí]</strong> es brillante → antecedente: "el profesor"
-      </div>
-      <div class="tip"><strong>Truco:</strong> Busca a qué sustantivo describe. Ese es el antecedente. El pronombre relativo siempre lo sustituye dentro de la subordinada.</div>
-    </div>
-    <div class="card full" style="border-left:4px solid #C84B2F; border-radius:0 16px 16px 0;">
-      <span class="card-tag">Tipo 3</span>
-      <h3>Subordinadas adverbiales</h3>
-      <p>Funcionan como un adverbio: expresan circunstancias. Hay muchos subtipos:</p>
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.5rem; margin-top:0.75rem;">
-        <div class="example"><span class="example-label">Tiempo</span>Llámame <strong>cuando llegues</strong> · (cuando, antes de que, después de que)</div>
-        <div class="example"><span class="example-label">Causa</span>No voy <strong>porque estoy cansado</strong> · (porque, ya que, puesto que)</div>
-        <div class="example"><span class="example-label">Condición</span><strong>Si estudias</strong>, aprobarás · (si, a menos que, con tal de que)</div>
-        <div class="example"><span class="example-label">Concesión</span><strong>Aunque llueva</strong>, saldré · (aunque, a pesar de que)</div>
-        <div class="example"><span class="example-label">Finalidad</span>Estudio <strong>para aprobar</strong> · (para que, a fin de que)</div>
-        <div class="example"><span class="example-label">Consecuencia</span>Habló tanto <strong>que enmudeció</strong> · (tan...que, tanto...que)</div>
-        <div class="example"><span class="example-label">Comparativa</span>Es más alto <strong>que yo</strong> · (más que, menos que, igual que)</div>
-        <div class="example"><span class="example-label">Lugar</span>Vive <strong>donde nació</strong> · (donde)</div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- PERÍFRASIS -->
-<div id="perifrastica" class="section">
-  <p class="section-intro">Una perífrasis verbal es la unión de un verbo auxiliar conjugado más un infinitivo, gerundio o participio. Juntos forman una unidad de significado.</p>
-  <div class="grid green">
-    <div class="card full">
-      <span class="card-tag">Estructura</span>
-      <h3>Auxiliar + (nexo) + Infinitivo / Gerundio / Participio</h3>
-      <div class="example">
-        <span class="example-label">Los tres tipos</span>
-        Voy <strong>a estudiar</strong> esta tarde → de <strong>infinitivo</strong><br>
-        Llevo una hora <strong>esperando</strong> → de <strong>gerundio</strong><br>
-        Tengo los deberes <strong>hechos</strong> → de <strong>participio</strong>
-      </div>
-      <div class="tip"><strong>¿Cómo saber si es perífrasis?</strong> Los dos verbos forman una sola unidad de significado. Si puedes separar los sujetos (El niño quiere [ir al parque]) → NO es perífrasis. Si no puedes (Voy a estudiar = tengo intención) → SÍ es perífrasis.</div>
-    </div>
-    <div class="card">
-      <span class="card-tag">Modales</span>
-      <h3>Expresan actitud</h3>
-      <p style="font-size:13px; line-height:2;">
-        <strong>Obligación:</strong> tener que, haber de, deber + inf.<br>
-        → <em>Tienes que estudiar · Debes respetar</em><br><br>
-        <strong>Posibilidad:</strong> poder, deber de + inf.<br>
-        → <em>Puede llegar tarde · Debe de estar enfermo</em>
-      </p>
-      <div class="tip"><strong>Ojo:</strong> <em>deber</em> + inf. = obligación &nbsp;|&nbsp; <em>deber de</em> + inf. = suposición</div>
-    </div>
-    <div class="card">
-      <span class="card-tag">Aspectuales</span>
-      <h3>Expresan la fase de la acción</h3>
-      <p style="font-size:13px; line-height:2;">
-        <strong>Inicio:</strong> ir a, empezar a, ponerse a + inf.<br>
-        → <em>Voy a salir · Se puso a llover</em><br><br>
-        <strong>Desarrollo:</strong> estar, seguir, llevar + ger.<br>
-        → <em>Está comiendo · Sigue estudiando</em><br><br>
-        <strong>Final/resultado:</strong> acabar de, dejar de + inf.<br>
-        → <em>Acabo de llegar · Dejó de fumar</em>
-      </p>
-    </div>
-  </div>
-</div>
-
-<!-- SEMÁNTICA -->
-<div id="semantica" class="section">
-  <p class="section-intro">La semántica estudia el significado de las palabras y sus relaciones. Fundamental también para el comentario de texto.</p>
-  <div class="grid amber">
-    <div class="card">
-      <span class="card-tag">Sinónimos y antónimos</span>
-      <h3>Palabras relacionadas</h3>
-      <p><strong>Sinónimo:</strong> mismo significado → <em>casa / hogar</em><br><br><strong>Antónimo:</strong> significado contrario → <em>frío / caliente</em></p>
-    </div>
-    <div class="card">
-      <span class="card-tag">Polisemia vs Homonimia</span>
-      <h3>Una forma, varios significados</h3>
-      <p><strong>Polisemia:</strong> significados relacionados → <em>banco</em> (asiento / entidad financiera / de peces)<br><br><strong>Homonimia:</strong> significados sin relación → <em>vela</em> (de barco) ≠ <em>vela</em> (de cera)</p>
-    </div>
-    <div class="card">
-      <span class="card-tag">Denotación y Connotación</span>
-      <h3>Objetivo vs subjetivo</h3>
-      <p><strong>Denotación:</strong> significado del diccionario → <em>serpiente</em> = reptil sin patas<br><br><strong>Connotación:</strong> significado emotivo → <em>serpiente</em> = traicionero</p>
-    </div>
-    <div class="card">
-      <span class="card-tag">Campo semántico</span>
-      <h3>Palabras del mismo ámbito</h3>
-      <p>Grupo de palabras con significado relacionado por compartir un tema común.</p>
-      <div class="example"><span class="example-label">Ejemplo</span>Campo del deporte: <em>balón, árbitro, cancha, partido, gol, portero</em></div>
-    </div>
-    <div class="card full">
-      <span class="card-tag">Figuras retóricas</span>
-      <h3>Para el comentario de texto</h3>
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.5rem; margin-top:0.75rem;">
-        <div class="example"><span class="example-label">Metáfora</span>Identificación sin "como": <em>"Tus ojos son estrellas"</em></div>
-        <div class="example"><span class="example-label">Símil / Comparación</span>Con "como": <em>"Corre como el viento"</em></div>
-        <div class="example"><span class="example-label">Hipérbole</span>Exageración: <em>"Te lo he dicho mil veces"</em></div>
-        <div class="example"><span class="example-label">Personificación</span>Humano a lo inanimado: <em>"El viento susurra"</em></div>
-        <div class="example"><span class="example-label">Antítesis</span>Ideas contrarias: <em>"Era tan corto el amor y tan largo el olvido"</em></div>
-        <div class="example"><span class="example-label">Anáfora</span>Repetición inicial: <em>"No dormí, no comí, no hablé"</em></div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- FIGURAS RETÓRICAS -->
-<div id="figuras" class="section">
-  <p class="section-intro">Las figuras retóricas son recursos del lenguaje que dan expresividad y belleza al texto. Son imprescindibles para el comentario de texto de 4º ESO.</p>
-
-  <div class="grid" style="--col:1fr 1fr;">
-
-    <!-- SEMÁNTICAS -->
-    <div class="card full" style="background:#EDE8F9; border-color:#AFA9EC;">
-      <span class="card-tag" style="background:#D5CFFE; color:#3C3489;">Figuras semánticas</span>
-      <h3 style="color:#3C3489;">Basadas en el significado</h3>
-      <p style="color:#534AB7; font-size:13px;">Modifican o comparan el significado de las palabras.</p>
-    </div>
-
-    <div class="card">
-      <span class="card-tag" style="background:#EDE8F9; color:#3C3489;">Metáfora</span>
-      <h3>Identificación directa</h3>
-      <p>Se identifica una cosa con otra sin usar "como". Es la figura más importante. Puede ser <strong>pura</strong> (solo aparece el término imaginario) o <strong>impura</strong> (aparecen los dos términos).</p>
-      <div class="example" style="background:#EDE8F9; color:#3C3489;"><span class="example-label" style="color:#534AB7;">Ejemplos</span>
-        "Tus ojos son <strong>estrellas</strong>" (impura: ojos = estrellas)<br>
-        "Las <strong>perlas</strong> de tu boca" (pura: perlas = dientes)<br>
-        "El <strong>oro</strong> de su cabello" (pura: oro = cabello rubio)
-      </div>
-      <div class="tip">Diferencia clave con el símil: la metáfora <strong>iguala</strong> ("es"), el símil <strong>compara</strong> ("como").</div>
-    </div>
-
-    <div class="card">
-      <span class="card-tag" style="background:#EDE8F9; color:#3C3489;">Símil o comparación</span>
-      <h3>Comparación explícita</h3>
-      <p>Compara dos realidades usando un nexo comparativo: <em>como, igual que, parece, semejante a, tal como...</em></p>
-      <div class="example" style="background:#EDE8F9; color:#3C3489;"><span class="example-label" style="color:#534AB7;">Ejemplos</span>
-        "Corre <strong>como</strong> el viento"<br>
-        "Sus dientes, <strong>semejantes a</strong> perlas"<br>
-        "La luna <strong>parece</strong> un espejo roto"
-      </div>
-    </div>
-
-    <div class="card">
-      <span class="card-tag" style="background:#EDE8F9; color:#3C3489;">Metonimia</span>
-      <h3>Sustitución por relación real</h3>
-      <p>Se sustituye una palabra por otra con la que tiene una relación real (causa-efecto, contenedor-contenido, autor-obra...).</p>
-      <div class="example" style="background:#EDE8F9; color:#3C3489;"><span class="example-label" style="color:#534AB7;">Ejemplos</span>
-        "Me tomé una <strong>copa</strong>" (copa → vino que contiene)<br>
-        "Leí a <strong>Lorca</strong>" (autor → obra)<br>
-        "Vive de su <strong>pluma</strong>" (pluma → escritura)
-      </div>
-    </div>
-
-    <div class="card">
-      <span class="card-tag" style="background:#EDE8F9; color:#3C3489;">Hipérbole</span>
-      <h3>Exageración expresiva</h3>
-      <p>Se exagera una realidad para enfatizarla. Muy común en el lenguaje coloquial.</p>
-      <div class="example" style="background:#EDE8F9; color:#3C3489;"><span class="example-label" style="color:#534AB7;">Ejemplos</span>
-        "Te lo he dicho <strong>mil veces</strong>"<br>
-        "Tengo un hambre que me <strong>muero</strong>"<br>
-        "Lloró un <strong>río</strong> de lágrimas"
-      </div>
-    </div>
-
-    <div class="card">
-      <span class="card-tag" style="background:#EDE8F9; color:#3C3489;">Personificación (prosopopeya)</span>
-      <h3>Lo inanimado habla o siente</h3>
-      <p>Se atribuyen cualidades o acciones humanas a animales, objetos o ideas abstractas.</p>
-      <div class="example" style="background:#EDE8F9; color:#3C3489;"><span class="example-label" style="color:#534AB7;">Ejemplos</span>
-        "El viento <strong>susurra</strong> entre los árboles"<br>
-        "La muerte <strong>llegó</strong> sin llamar"<br>
-        "Las flores <strong>lloran</strong> rocío"
-      </div>
-    </div>
-
-    <div class="card">
-      <span class="card-tag" style="background:#EDE8F9; color:#3C3489;">Antítesis y oxímoron</span>
-      <h3>Ideas contrarias juntas</h3>
-      <p><strong>Antítesis:</strong> contraposición de dos ideas opuestas.<br><strong>Oxímoron:</strong> unión de dos palabras de significado contradictorio.</p>
-      <div class="example" style="background:#EDE8F9; color:#3C3489;"><span class="example-label" style="color:#534AB7;">Ejemplos</span>
-        "Era tan <strong>corto</strong> el amor y tan <strong>largo</strong> el olvido" (antítesis)<br>
-        "Hielo <strong>abrasador</strong>, fuego <strong>helado</strong>" (oxímoron)<br>
-        "Es un <strong>silencio atronador</strong>" (oxímoron)
-      </div>
-    </div>
-
-    <div class="card">
-      <span class="card-tag" style="background:#EDE8F9; color:#3C3489;">Ironía y paradoja</span>
-      <h3>Lo contrario de lo que se dice</h3>
-      <p><strong>Ironía:</strong> se dice lo contrario de lo que se piensa con intención crítica o humorística.<br><strong>Paradoja:</strong> afirmación aparentemente absurda que encierra una verdad.</p>
-      <div class="example" style="background:#EDE8F9; color:#3C3489;"><span class="example-label" style="color:#534AB7;">Ejemplos</span>
-        "¡Qué <strong>listo</strong> eres!" (dicho a alguien torpe) (ironía)<br>
-        "Muero porque <strong>no muero</strong>" — Santa Teresa (paradoja)<br>
-        "Vivo sin <strong>vivir</strong> en mí" (paradoja)
-      </div>
-    </div>
-
-    <!-- FÓNICAS -->
-    <div class="card full" style="background:#FAEAE6; border-color:#F0997B;">
-      <span class="card-tag" style="background:#F5C4B3; color:#712B13;">Figuras fónicas</span>
-      <h3 style="color:#712B13;">Basadas en el sonido</h3>
-      <p style="color:#993C1D; font-size:13px;">Crean efectos musicales o rítmicos mediante la repetición de sonidos.</p>
-    </div>
-
-    <div class="card">
-      <span class="card-tag" style="background:#FAEAE6; color:#712B13;">Aliteración</span>
-      <h3>Repetición de sonidos</h3>
-      <p>Se repite un mismo sonido o grupo de sonidos para crear un efecto musical o imitar un sonido real.</p>
-      <div class="example" style="background:#FAEAE6; color:#712B13;"><span class="example-label" style="color:#993C1D;">Ejemplos</span>
-        "En el <strong>s</strong>ilencio <strong>s</strong>olo <strong>s</strong>e e<strong>sc</strong>uchaba un <strong>s</strong>usurro" (imita el sonido del agua)<br>
-        "El <strong>r</strong>uido con que <strong>r</strong>ueda la <strong>r</strong>onda" — Rubén Darío
-      </div>
-    </div>
-
-    <div class="card">
-      <span class="card-tag" style="background:#FAEAE6; color:#712B13;">Onomatopeya</span>
-      <h3>Imita sonidos reales</h3>
-      <p>Las palabras imitan fonéticamente el sonido de lo que describen.</p>
-      <div class="example" style="background:#FAEAE6; color:#712B13;"><span class="example-label" style="color:#993C1D;">Ejemplos</span>
-        "El <strong>murmullo</strong> del río"<br>
-        "El <strong>zumbido</strong> de las abejas"<br>
-        "Las campanas <strong>tintineaban</strong>"
-      </div>
-    </div>
-
-    <!-- SINTÁCTICAS -->
-    <div class="card full" style="background:#E4F3EB; border-color:#5DCAA5;">
-      <span class="card-tag" style="background:#9FE1CB; color:#04342C;">Figuras sintácticas</span>
-      <h3 style="color:#085041;">Basadas en la estructura</h3>
-      <p style="color:#0F6E56; font-size:13px;">Alteran el orden o la estructura habitual de las palabras en la oración.</p>
-    </div>
-
-    <div class="card">
-      <span class="card-tag" style="background:#E4F3EB; color:#085041;">Anáfora</span>
-      <h3>Repetición al inicio</h3>
-      <p>Se repite una misma palabra o grupo de palabras al principio de varios versos o frases consecutivas.</p>
-      <div class="example" style="background:#E4F3EB; color:#085041;"><span class="example-label" style="color:#0F6E56;">Ejemplos</span>
-        "<strong>No</strong> dormí, <strong>no</strong> comí, <strong>no</strong> hablé"<br>
-        "<strong>Aquí</strong> fue Troya, <strong>aquí</strong> la gran ruina"<br>
-        "<strong>Tú</strong> eres mi sol, <strong>tú</strong> eres mi luz, <strong>tú</strong> eres mi vida"
-      </div>
-    </div>
-
-    <div class="card">
-      <span class="card-tag" style="background:#E4F3EB; color:#085041;">Hipérbaton</span>
-      <h3>Alteración del orden</h3>
-      <p>Se altera el orden normal de las palabras en la oración para dar énfasis o ritmo poético.</p>
-      <div class="example" style="background:#E4F3EB; color:#085041;"><span class="example-label" style="color:#0F6E56;">Ejemplos</span>
-        "Del monte en la ladera" (= En la ladera del monte)<br>
-        "Temprano levantó la muerte el vuelo" — Miguel Hernández<br>
-        "Verde que te quiero verde" — Lorca
-      </div>
-    </div>
-
-    <div class="card">
-      <span class="card-tag" style="background:#E4F3EB; color:#085041;">Paralelismo</span>
-      <h3>Estructura repetida</h3>
-      <p>Se repite la misma estructura sintáctica en varias frases o versos consecutivos.</p>
-      <div class="example" style="background:#E4F3EB; color:#085041;"><span class="example-label" style="color:#0F6E56;">Ejemplos</span>
-        "Vine, vi, vencí"<br>
-        "Reír llorando, llorar riendo"<br>
-        "Con diez cañones por banda, / viento en popa a toda vela"
-      </div>
-    </div>
-
-    <div class="card">
-      <span class="card-tag" style="background:#E4F3EB; color:#085041;">Elipsis</span>
-      <h3>Omisión de elementos</h3>
-      <p>Se omiten palabras que se sobreentienden por el contexto, dando mayor agilidad al texto.</p>
-      <div class="example" style="background:#E4F3EB; color:#085041;"><span class="example-label" style="color:#0F6E56;">Ejemplos</span>
-        "Yo pedí un café y ella, [pidió] una tila"<br>
-        "Unos nacen con estrella y otros [nacen] estrellados"
-      </div>
-    </div>
-
-    <div class="card">
-      <span class="card-tag" style="background:#E4F3EB; color:#085041;">Enumeración y asíndeton / polisíndeton</span>
-      <h3>Listas con o sin nexos</h3>
-      <p><strong>Asíndeton:</strong> enumeración sin conjunciones (ritmo rápido).<br><strong>Polisíndeton:</strong> enumeración con muchas conjunciones (ritmo lento, enfático).</p>
-      <div class="example" style="background:#E4F3EB; color:#085041;"><span class="example-label" style="color:#0F6E56;">Ejemplos</span>
-        "Vine, vi, vencí" (asíndeton)<br>
-        "Y reía y lloraba y cantaba y corría" (polisíndeton)
-      </div>
-    </div>
-
-    <!-- TABLA RESUMEN -->
-    <div class="card full">
-      <span class="card-tag">Tabla resumen</span>
-      <h3>Todas las figuras de un vistazo</h3>
-      <div class="table-wrap" style="margin-top:0.75rem;">
-        <table>
-          <thead><tr><th>Figura</th><th>Tipo</th><th>Definición breve</th><th>Nexo clave</th></tr></thead>
-          <tbody>
-            <tr><td><strong>Metáfora</strong></td><td>Semántica</td><td>A es B (sin "como")</td><td>es, son</td></tr>
-            <tr><td><strong>Símil</strong></td><td>Semántica</td><td>A es como B</td><td>como, igual que</td></tr>
-            <tr><td><strong>Metonimia</strong></td><td>Semántica</td><td>A sustituye a B (relación real)</td><td>—</td></tr>
-            <tr><td><strong>Hipérbole</strong></td><td>Semántica</td><td>Exageración</td><td>—</td></tr>
-            <tr><td><strong>Personificación</strong></td><td>Semántica</td><td>Lo inanimado actúa como humano</td><td>—</td></tr>
-            <tr><td><strong>Antítesis</strong></td><td>Semántica</td><td>Ideas contrarias enfrentadas</td><td>y, pero</td></tr>
-            <tr><td><strong>Oxímoron</strong></td><td>Semántica</td><td>Dos palabras contradictorias unidas</td><td>—</td></tr>
-            <tr><td><strong>Ironía</strong></td><td>Semántica</td><td>Se dice lo contrario de lo que se piensa</td><td>—</td></tr>
-            <tr><td><strong>Paradoja</strong></td><td>Semántica</td><td>Verdad en apariencia absurda</td><td>—</td></tr>
-            <tr><td><strong>Aliteración</strong></td><td>Fónica</td><td>Repetición de sonidos</td><td>—</td></tr>
-            <tr><td><strong>Onomatopeya</strong></td><td>Fónica</td><td>Imita sonidos reales</td><td>—</td></tr>
-            <tr><td><strong>Anáfora</strong></td><td>Sintáctica</td><td>Repetición al inicio de frases</td><td>—</td></tr>
-            <tr><td><strong>Hipérbaton</strong></td><td>Sintáctica</td><td>Orden alterado de palabras</td><td>—</td></tr>
-            <tr><td><strong>Paralelismo</strong></td><td>Sintáctica</td><td>Misma estructura repetida</td><td>—</td></tr>
-            <tr><td><strong>Elipsis</strong></td><td>Sintáctica</td><td>Omisión de palabras sobreentendidas</td><td>—</td></tr>
-            <tr><td><strong>Asíndeton</strong></td><td>Sintáctica</td><td>Enumeración sin conjunciones</td><td>—</td></tr>
-            <tr><td><strong>Polisíndeton</strong></td><td>Sintáctica</td><td>Enumeración con muchas conjunciones</td><td>y, ni, o</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-
-  </div>
-</div>
-
-<!-- ANALIZADOR -->
-<div id="analisis" class="section">
-  <p class="section-intro">Selecciona una oración y verás su análisis sintáctico completo con cada función destacada en color.</p>
-  <div class="analizador">
-    <label>Elige una oración para analizar:</label>
-    <select class="oracion-select" id="oracionSelect">
-      <option value="0">Mi madre regaló un libro a mi hermana con mucho cariño ayer.</option>
-      <option value="1">El médico recetó pastillas al enfermo en el hospital.</option>
-      <option value="2">María parece cansada después del examen.</option>
-      <option value="3">Juan confía en sus amigos desde siempre.</option>
-      <option value="4">Los niños juegan contentos en el parque.</option>
-      <option value="5">La profesora explicó el tema a los alumnos con paciencia.</option>
-    </select>
-    <button class="btn-analizar" onclick="analizar()">Analizar oración →</button>
-
-    <div class="analysis-result" id="analysisResult">
-      <div class="leyenda" id="leyenda"></div>
-      <div class="oracion-display" id="oracionDisplay"></div>
-      <div class="funcion-list" id="funcionList"></div>
-    </div>
-  </div>
-</div>
-
-<!-- QUIZ -->
-<div id="quiz" class="section">
-  <p class="section-intro">Pon a prueba lo que has aprendido. 10 preguntas sobre morfología, sintaxis y subordinadas. ¡Cada respuesta correcta suma puntos!</p>
-  <div class="quiz-card" id="quizCard">
-    <div class="quiz-progress" id="quizProgress"></div>
-    <div class="quiz-q" id="quizQ"></div>
-    <div class="quiz-context" id="quizCtx"></div>
-    <div class="options" id="quizOptions"></div>
-    <div class="feedback" id="quizFeedback"></div>
-    <div class="quiz-nav">
-      <span class="quiz-counter" id="quizCounter"></span>
-      <button class="btn-next" id="btnNext" onclick="nextQuestion()">Siguiente →</button>
-    </div>
-  </div>
-  <div class="result-box" id="resultBox">
-    <div class="big" id="resultNum"></div>
-    <p id="resultMsg"></p>
-    <button class="btn-retry" onclick="resetQuiz()">Repetir quiz</button>
-  </div>
-</div>
-
-</main>
-
-<footer>Gramática 4º ESO · Recurso de estudio interactivo · Hecho con HTML, CSS y JavaScript</footer>
-
+<nav id="nav"></nav>
+<main id="main"></main>
 <script>
-// NAVEGACIÓN
-function showSection(id, btn) {
-  document.querySelectorAll('.section').forEach(s => s.classList.remove('visible'));
-  document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
-  document.getElementById(id).classList.add('visible');
-  btn.classList.add('active');
-}
+const $=id=>document.getElementById(id);
+const sf=a=>[...a].sort(()=>Math.random()-.5);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 
-// ANALIZADOR
-const oraciones = [
-  {
-    texto: [
-      {word:'Mi madre', clase:'chunk-sujeto', fn:'Sujeto (SN)', det:'Sintagma nominal. Núcleo: madre. Det.: mi.'},
-      {word:'regaló', clase:'chunk-verbo', fn:'Núcleo del predicado (V)', det:'Verbo en pretérito perfecto simple, 3ª persona singular.'},
-      {word:'un libro', clase:'chunk-cd', fn:'Complemento Directo (CD)', det:'Sintagma nominal. Se sustituye por "lo". ¿Qué regaló? Un libro.'},
-      {word:'a mi hermana', clase:'chunk-ci', fn:'Complemento Indirecto (CI)', det:'Sintagma preposicional. Se sustituye por "le". ¿A quién regaló?'},
-      {word:'con mucho cariño', clase:'chunk-cc', fn:'CC de Modo', det:'Sintagma preposicional. Indica cómo se realizó la acción.'},
-      {word:'ayer', clase:'chunk-cc', fn:'CC de Tiempo', det:'Adverbio. Indica cuándo ocurrió la acción.'},
-    ]
-  },
-  {
-    texto: [
-      {word:'El médico', clase:'chunk-sujeto', fn:'Sujeto (SN)', det:'Núcleo: médico. Det.: el.'},
-      {word:'recetó', clase:'chunk-verbo', fn:'Núcleo del predicado (V)', det:'Verbo en pretérito perfecto simple.'},
-      {word:'pastillas', clase:'chunk-cd', fn:'Complemento Directo (CD)', det:'¿Qué recetó? Pastillas. Se sustituye por "las".'},
-      {word:'al enfermo', clase:'chunk-ci', fn:'Complemento Indirecto (CI)', det:'¿A quién recetó? Al enfermo. Se sustituye por "le".'},
-      {word:'en el hospital', clase:'chunk-cc', fn:'CC de Lugar', det:'¿Dónde recetó? En el hospital.'},
-    ]
-  },
-  {
-    texto: [
-      {word:'María', clase:'chunk-sujeto', fn:'Sujeto (SN)', det:'Núcleo: María (nombre propio).'},
-      {word:'parece', clase:'chunk-verbo', fn:'Verbo copulativo (V)', det:'Verbo copulativo. Exige atributo.'},
-      {word:'cansada', clase:'chunk-atributo', fn:'Atributo (Atr)', det:'Adjetivo que describe al sujeto (María). Con verbo copulativo "parecer". Se sustituye por "lo": "Lo parece".'},
-      {word:'después del examen', clase:'chunk-cc', fn:'CC de Tiempo', det:'Sintagma preposicional. Indica cuándo.'},
-    ]
-  },
-  {
-    texto: [
-      {word:'Juan', clase:'chunk-sujeto', fn:'Sujeto (SN)', det:'Núcleo: Juan (nombre propio).'},
-      {word:'confía', clase:'chunk-verbo', fn:'Núcleo del predicado (V)', det:'Verbo "confiar", 3ª pers. sing., pres. ind.'},
-      {word:'en sus amigos', clase:'chunk-cr', fn:'Complemento de Régimen (CR)', det:'"Confiar en" exige la preposición "en". No se puede eliminar. ¿En quién confía?'},
-      {word:'desde siempre', clase:'chunk-cc', fn:'CC de Tiempo', det:'Indica desde cuándo.'},
-    ]
-  },
-  {
-    texto: [
-      {word:'Los niños', clase:'chunk-sujeto', fn:'Sujeto (SN)', det:'Núcleo: niños. Det.: los.'},
-      {word:'juegan', clase:'chunk-verbo', fn:'Núcleo del predicado (V)', det:'Verbo en presente de indicativo, 3ª pers. plural.'},
-      {word:'contentos', clase:'chunk-pred', fn:'Complemento Predicativo (CPred)', det:'Adjetivo que describe al sujeto (los niños) con un verbo no copulativo. Concuerda en género y número.'},
-      {word:'en el parque', clase:'chunk-cc', fn:'CC de Lugar', det:'¿Dónde juegan?'},
-    ]
-  },
-  {
-    texto: [
-      {word:'La profesora', clase:'chunk-sujeto', fn:'Sujeto (SN)', det:'Núcleo: profesora. Det.: la.'},
-      {word:'explicó', clase:'chunk-verbo', fn:'Núcleo del predicado (V)', det:'Verbo en pretérito perfecto simple.'},
-      {word:'el tema', clase:'chunk-cd', fn:'Complemento Directo (CD)', det:'¿Qué explicó? El tema. "Lo explicó".'},
-      {word:'a los alumnos', clase:'chunk-ci', fn:'Complemento Indirecto (CI)', det:'¿A quiénes? A los alumnos. "Les explicó".'},
-      {word:'con paciencia', clase:'chunk-cc', fn:'CC de Modo', det:'¿Cómo lo explicó? Con paciencia.'},
-    ]
-  }
+const TABS=[
+  'Saluti','Essere','Avere','Stare','Verbi -are',
+  'Verbi -ere/-ire','Irr. & Riflessivi','Coniugazione',
+  "C'è/Ci sono",'Articoli','Genere & Plurale',
+  'Aggettivi','Pron. & Avverbi','Preposizioni',
+  'Numeri & Ora','Luoghi','Abbigliamento',
+  'Famiglia','Professioni','Quiz Presente',
+  'Quiz Passato','Quiz Imperfetto','Flashcard'
 ];
 
-const colorMap = {
-  'chunk-sujeto':  {bg:'#E6EEF9', text:'#1D3E8C', label:'Sujeto', dot:'#2F5FC8'},
-  'chunk-verbo':   {bg:'#FAEAE6', text:'#A33420', label:'Verbo', dot:'#C84B2F'},
-  'chunk-cd':      {bg:'#E4F3EB', text:'#1C5E3A', label:'CD', dot:'#2E8B57'},
-  'chunk-ci':      {bg:'#FBF0E0', text:'#8A5B14', label:'CI', dot:'#C8862F'},
-  'chunk-cc':      {bg:'#EDE8F9', text:'#4A32A0', label:'CC', dot:'#6B4EBB'},
-  'chunk-atributo':{bg:'#FAEAE6', text:'#A33420', label:'Atributo', dot:'#C84B2F'},
-  'chunk-pred':    {bg:'#FBF0E0', text:'#8A5B14', label:'CPred', dot:'#C8862F'},
-  'chunk-cr':      {bg:'#EDE8F9', text:'#4A32A0', label:'CR', dot:'#6B4EBB'},
+const nav=$('nav'),main=$('main');
+TABS.forEach((lbl,i)=>{
+  const id='s'+i;
+  const b=document.createElement('button');
+  b.textContent=lbl;if(i===0)b.classList.add('on');
+  b.onclick=()=>{
+    document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));
+    document.querySelectorAll('.sec').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');$(id).classList.add('on');window.scrollTo(0,0);
+  };
+  nav.appendChild(b);
+  const d=document.createElement('div');d.id=id;d.className='sec'+(i===0?' on':'');main.appendChild(d);
+});
+
+function card(h){return`<div class="card">${h}</div>`;}
+function st(t){return`<div class="stitle">${t}</div>`;}
+function rule(h){return`<div class="rule-box">${h}</div>`;}
+function cg(o){
+  const p=[['io',o.io],['tu',o.tu],['lui/lei',o.lui],['noi',o.noi],['voi',o.voi],['loro',o.loro]];
+  return`<div class="conj-grid">${p.map(([k,v])=>`<div class="conj-cell"><div class="conj-pro">${k}</div><div class="conj-v">${v}</div></div>`).join('')}</div>`;
+}
+function tbl(head,rows){return`<div class="ovr"><table><thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;}
+function mcg(items,cls='grid3'){return`<div class="${cls}">${items.map(([it,es,ex])=>`<div class="mc"><div class="mc-it">${it}</div><div class="mc-es">${es}</div>${ex?`<div class="mc-ex">${ex}</div>`:''}</div>`).join('')}</div>`;}
+
+function buildQ(data,secId,pfx){
+  let idx=0,sc=0;
+  function render(){
+    const w=$(secId);
+    if(idx>=data.length){
+      w.innerHTML=`<div class="done"><div class="done-n">${sc}/${data.length}</div><div class="done-l">Completato! Bravo/a!</div><button class="btn" style="display:block;margin:0 auto" id="${pfx}r">Ripeti</button></div>`;
+      $(pfx+'r').onclick=()=>{idx=0;sc=0;render();};return;
+    }
+    const item=data[idx],opts=sf(item.o);
+    w.innerHTML=`<div class="srow"><span>Domanda ${idx+1}/${data.length}</span><span>${sc} punti</span></div><div class="prog"><div class="prog-f" style="width:${Math.round(idx/data.length*100)}%"></div></div><div class="card"><div class="quiz-q">${item.q}</div><div class="opts">${opts.map(o=>`<button class="opt" data-v="${esc(o)}">${o}</button>`).join('')}</div><div class="fb" id="${pfx}fb"></div><button class="btn" id="${pfx}nx" style="display:none;margin:0 auto">Avanti →</button></div>`;
+    w.querySelectorAll('.opt').forEach(btn=>{
+      btn.onclick=()=>{
+        if(w.querySelector('.ok,.no'))return;
+        w.querySelectorAll('.opt').forEach(b=>{if(b.dataset.v===item.a)b.classList.add('ok');});
+        const fb=$(pfx+'fb');
+        if(btn.dataset.v===item.a){btn.classList.add('ok');sc++;fb.textContent='✓ Corretto!';fb.className='fb ok';}
+        else{btn.classList.add('no');fb.textContent='✗ Risposta: '+item.a;fb.className='fb no';}
+        $(pfx+'nx').style.display='block';
+      };
+    });
+    $(pfx+'nx').onclick=()=>{idx++;render();};
+  }
+  render();
+}
+
+function buildFill(items,zid,chkId,rstId,fbId){
+  $(zid).innerHTML=items.map((f,i)=>`<div class="fill-row">${f.b} <input class="fill-in" id="${zid}i${i}" placeholder="___"> ${f.e}</div>`).join('');
+  $(chkId).onclick=()=>{
+    let ok=0;
+    items.forEach((f,i)=>{const el=$(zid+'i'+i);el.classList.remove('ok','no');if(el.value.trim().toLowerCase()===f.a){el.classList.add('ok');ok++;}else el.classList.add('no');});
+    const fb=$(fbId);fb.textContent=ok+'/'+items.length+' correctas';fb.className='fb '+(ok===items.length?'ok':'no');
+  };
+  $(rstId).onclick=()=>{items.forEach((_,i)=>{const el=$(zid+'i'+i);el.value='';el.classList.remove('ok','no');});$(fbId).textContent='';};
+}
+
+function inlineQ(data,divId){
+  let i=0,s=0;
+  function r(){
+    const w=$(divId);
+    if(i>=data.length){w.innerHTML=`<div class="done"><div class="done-n">${s}/${data.length}</div><button class="btn" style="display:block;margin:0 auto" id="${divId}r">Ripeti</button></div>`;$(divId+'r').onclick=()=>{i=0;s=0;r();};return;}
+    const it=data[i],opts=sf(it.o);
+    w.innerHTML=`<div class="srow"><span>${i+1}/${data.length}</span><span>${s}p</span></div><div class="quiz-q">${it.q}</div><div class="opts">${opts.map(o=>`<button class="opt" data-v="${esc(o)}">${o}</button>`).join('')}</div><div class="fb" id="${divId}fb"></div><button class="btn" id="${divId}nx" style="display:none;margin:0 auto">Avanti →</button>`;
+    w.querySelectorAll('.opt').forEach(btn=>{btn.onclick=()=>{if(w.querySelector('.ok,.no'))return;w.querySelectorAll('.opt').forEach(b=>{if(b.dataset.v===it.a)b.classList.add('ok');});const fb=$(divId+'fb');if(btn.dataset.v===it.a){btn.classList.add('ok');s++;fb.textContent='✓';fb.className='fb ok';}else{btn.classList.add('no');fb.textContent='✗ '+it.a;fb.className='fb no';}$(divId+'nx').style.display='block';};});
+    $(divId+'nx').onclick=()=>{i++;r();};
+  }
+  r();
+}
+
+// ═══════════════════════════════════════════════
+// s0 SALUTI
+// ═══════════════════════════════════════════════
+$('s0').innerHTML=
+  card(st('Salutare e presentarsi')+rule(`<strong>Ciao!</strong> = Hola/Adiós (inf.) &nbsp;|&nbsp; <strong>Salve!</strong> = Hola (semif.) &nbsp;|&nbsp; <strong>Buongiorno!</strong> = Buenos días<br><strong>Buon pomeriggio!</strong> = Buenas tardes &nbsp;|&nbsp; <strong>Buonasera!</strong> = Buenas tardes/noches &nbsp;|&nbsp; <strong>Buonanotte!</strong> = Buenas noches<br><strong>Arrivederci!</strong> = Hasta luego (form.) &nbsp;|&nbsp; <strong>Ci vediamo!</strong> = ¡Nos vemos! &nbsp;|&nbsp; <strong>A presto!</strong> = ¡Hasta pronto!<br><strong>Come stai?</strong> = ¿Cómo estás? (inf.) &nbsp;|&nbsp; <strong>Come sta?</strong> = ¿Cómo está Ud.? (form.) &nbsp;|&nbsp; <strong>Come va?</strong> = ¿Cómo va?<br><strong>Sto bene!</strong> = ¡Estoy bien! &nbsp;|&nbsp; <strong>Non c'è male.</strong> = No está mal. &nbsp;|&nbsp; <strong>Così così.</strong> = Regular. &nbsp;|&nbsp; <strong>Abbastanza bene.</strong> = Bastante bien.`)+
+    tbl(['Italiano','Español','Registro'],[
+      ['Mi chiamo... / Sono...','Me llamo... / Soy...','—'],
+      ['Di dove sei? / Di dov\'è lei?','¿De dónde eres/es?','inf./form.'],
+      ['Quanti anni hai?','¿Cuántos años tienes?','inf.'],
+      ['Che lavoro fai?','¿A qué te dedicas?','inf.'],
+      ['Parli italiano?','¿Hablas italiano?','—'],
+      ['Un po\', sto imparando.','Un poco, estoy aprendiendo.','—'],
+      ['Piacere di conoscerti!','¡Encantado/a de conocerte!','inf.'],
+      ['Posso aiutarla?','¿Puedo ayudarle?','formale'],
+    ]))+
+  card(st('Quiz saluti')+'<div id="qsal"></div>');
+inlineQ([
+  {q:'Come si dice "Buenos días"?',a:'Buongiorno',o:['Buongiorno','Buonasera','Buonanotte','Ciao']},
+  {q:'Forma formale di "¿Cómo estás?"',a:'Come sta?',o:['Come stai?','Come sta?','Come va?','Sto bene']},
+  {q:'"¡Hasta pronto!" in italiano:',a:'A presto!',o:['A presto!','Arrivederci!','Ci vediamo!','Ciao!']},
+  {q:'Risposta: "Stai bene?" → "Abbastanza..."',a:'Abbastanza bene.',o:['Abbastanza bene.','Non c\'è male.','Sto bene.','Così così.']},
+  {q:'"¿A qué te dedicas?" in italiano:',a:'Che lavoro fai?',o:['Che lavoro fai?','Di dove sei?','Come ti chiami?','Quanti anni hai?']},
+  {q:'Commiato informale tra amici:',a:'Ci vediamo!',o:['Ci vediamo!','Arrivederci!','Buonasera!','Buonanotte!']},
+],'qsal');
+
+// ═══════════════════════════════════════════════
+// s1 ESSERE
+// ═══════════════════════════════════════════════
+$('s1').innerHTML=
+  card(st('Verbo ESSERE — ser/estar')+
+    rule(`<strong>Usi principali:</strong><br>• Identità e nazionalità: <em>Sono italiana. Siamo spagnoli.</em><br>• Origine: <em>Sono di Barcellona. È di Milano.</em><br>• Professione: <em>Sono designer. È medico.</em><br>• Caratteristiche permanenti: <em>È alta e simpatica.</em><br>• Stato emotivo: <em>Sono stanca. È arrabbiato.</em><br>• Ausiliare per verbi di moto e riflessivi: <em>È arrivata. Si è alzata.</em><br><strong>Negativa:</strong> non + essere → <em>Non sono di Roma.</em><br><strong>C'è / Ci sono</strong> = hay → vedi sezione dedicata`)+
+    cg({io:'sono',tu:'sei',lui:'è',noi:'siamo',voi:'siete',loro:'sono'}))+
+  card(st('ESSERE vs STARE — differenze')+
+    tbl(['','ESSERE','STARE'],[
+      ['Identità','Sono italiana ✓','—'],
+      ['Stato temporaneo','—','Sto bene / sto male ✓'],
+      ['Luogo (permanente)','La scuola è in centro ✓','—'],
+      ['Luogo (temporaneo)','—','Sto a casa oggi ✓'],
+      ['Gerundio','—','Sto studiando (stare + gerundio) ✓'],
+    ]))+
+  card(st('Pratica ESSERE')+'<div id="zesse"></div><div style="display:flex;gap:8px;margin-top:10px"><button class="btn" id="bce">Comprobar</button><button class="btn" id="bre">Reiniciar</button></div><div class="fb" id="fbe" style="text-align:left;margin-top:8px"></div>')+
+  card(st('Quiz ESSERE')+'<div id="qesse"></div>');
+buildFill([
+  {b:'Io',a:'sono',e:'di Barcellona.'},{b:'Lei',a:'è',e:'italiana.'},{b:'Noi',a:'siamo',e:'stanchi.'},
+  {b:'Voi',a:'siete',e:'studenti d\'italiano?'},{b:'Loro',a:'sono',e:'arrivati ieri.'},{b:'Tu',a:'sei',e:'di Roma?'},
+  {b:'La lezione',a:'è',e:'interessante.'},{b:'I miei genitori',a:'sono',e:'pensionati.'},
+],'zesse','bce','bre','fbe');
+inlineQ([
+  {q:'Io ___ di Barcellona.',a:'sono',o:['sono','sei','è','siamo']},
+  {q:'Lei ___ italiana.',a:'è',o:['sei','è','sono','siete']},
+  {q:'Noi ___ molto stanchi.',a:'siamo',o:['siamo','sono','siete','sei']},
+  {q:'Tu ___ di Roma?',a:'sei',o:['sono','sei','è','siamo']},
+  {q:'Loro ___ arrivati ieri.',a:'sono',o:['sono','siete','è','siamo']},
+  {q:'Voi ___ di Milano?',a:'siete',o:['siete','sono','sei','è']},
+  {q:'"Estar bien" en italiano:',a:'Sto bene',o:['Sto bene','Sono bene','Sono buono','Faccio bene']},
+  {q:'Ausiliare del passato prossimo di "arrivare":',a:'essere',o:['essere','avere','stare','fare']},
+],'qesse');
+
+// ═══════════════════════════════════════════════
+// s2 AVERE
+// ═══════════════════════════════════════════════
+$('s2').innerHTML=
+  card(st('Verbo AVERE — tener/haber')+
+    rule(`<strong>Usi principali:</strong><br>• Possesso: <em>Ho una macchina nuova.</em><br>• Età: <em>Ho 35 anni. Quanti anni hai?</em><br>• Sensazioni fisiche: <em>Ho fame / sete / sonno / caldo / freddo / fretta.</em><br>• Ausiliare nel passato prossimo: <em>Ho mangiato. Abbiamo lavorato.</em><br><strong>Attenzione:</strong> in italiano NON si usa "avere" per gli stati emotivi → <em>Sono stanca</em> (non "ho stanca")`)+
+    cg({io:'ho',tu:'hai',lui:'ha',noi:'abbiamo',voi:'avete',loro:'hanno'}))+
+  card(st('Espressioni con AVERE')+
+    tbl(['Espressione','Significado','Esempio'],[
+      ['avere fame','tener hambre','Ho fame, mangio qualcosa?'],
+      ['avere sete','tener sed','Hai sete? Prendi qualcosa?'],
+      ['avere sonno','tener sueño','Ha sonno, va a letto.'],
+      ['avere caldo','tener calor','Abbiamo caldo, apriamo la finestra.'],
+      ['avere freddo','tener frío','Hanno freddo, mettono il cappotto.'],
+      ['avere fretta','tener prisa','Ho fretta, ci vediamo dopo!'],
+      ['avere paura (di)','tener miedo (de)','Ha paura dei cani.'],
+      ['avere voglia di','tener ganas de','Ho voglia di un gelato.'],
+      ['avere bisogno di','necesitar','Ho bisogno di aiuto.'],
+      ['avere ragione','tener razón','Hai ragione, scusa!'],
+      ['avere torto','estar equivocado','Ho torto, mi dispiace.'],
+      ['avere intenzione di','tener intención de','Ho intenzione di studiare di più.'],
+      ['avere X anni','tener X años','Quanti anni hai? Ho 38 anni.'],
+      ['avere mal di...','tener dolor de...','Ho mal di testa / di stomaco.'],
+    ]))+
+  card(st('Pratica AVERE')+'<div id="zavere"></div><div style="display:flex;gap:8px;margin-top:10px"><button class="btn" id="bca">Comprobar</button><button class="btn" id="bra">Reiniciar</button></div><div class="fb" id="fba" style="text-align:left;margin-top:8px"></div>');
+buildFill([
+  {b:'Io',a:'ho',e:'38 anni.'},{b:'Tu',a:'hai',e:'fame?'},{b:'Lei',a:'ha',e:'molto sonno.'},
+  {b:'Noi',a:'abbiamo',e:'fretta, ciao!'},{b:'Voi',a:'avete',e:'bisogno di aiuto?'},{b:'Loro',a:'hanno',e:'voglia di pizza.'},
+  {b:'Io',a:'ho',e:'mal di testa.'},{b:'Tu',a:'hai',e:'ragione, scusa.'},
+],'zavere','bca','bra','fba');
+
+// ═══════════════════════════════════════════════
+// s3 STARE
+// ═══════════════════════════════════════════════
+$('s3').innerHTML=
+  card(st('Verbo STARE — estar (estado/proceso)')+
+    rule(`STARE si usa per:<br>• Stato di salute o condizione temporanea: <em>Come stai? Sto bene / male / così così.</em><br>• Luogo temporaneo: <em>Sto a casa oggi. Sta in ufficio.</em><br>• Forma progressiva: <strong>stare + gerundio</strong> → <em>Sto studiando. Sta mangiando.</em><br>• Espressioni fisse: <em>Stai attento! / Stai zitto!</em>`)+
+    cg({io:'sto',tu:'stai',lui:'sta',noi:'stiamo',voi:'state',loro:'stanno'}))+
+  card(st('STARE + gerundio — forma progressiva')+
+    rule(`Gerundio: verbi in <strong>-are → -ando</strong> (parlando, mangiando) &nbsp;|&nbsp; <strong>-ere/-ire → -endo</strong> (leggendo, dormendo)<br>Usi: azione in corso in questo momento → <em>Cosa stai facendo? Sto lavorando.</em>`)+
+    tbl(['Esempio','Spagnolo'],[
+      ['Sto lavorando da casa.','Estoy trabajando desde casa.'],
+      ['Sta studiando italiano.','Está estudiando italiano.'],
+      ['Stiamo mangiando.','Estamos comiendo.'],
+      ['Cosa stai facendo?','¿Qué estás haciendo?'],
+      ['Stanno dormendo.','Están durmiendo.'],
+      ['Non sto capendo niente!','¡No estoy entendiendo nada!'],
+    ]))+
+  card(st('Pratica STARE + gerundio')+'<div id="qstare"></div>');
+inlineQ([
+  {q:'Come ___ (stare) oggi?',a:'stai',o:['stai','sei','vai','hai']},
+  {q:'Cosa ___ (fare) in questo momento?',a:'stai facendo',o:['stai facendo','fai','stai fare','hai fatto']},
+  {q:'Gerundio di "mangiare":',a:'mangiando',o:['mangiando','mangiare','mangiato','mangendo']},
+  {q:'Gerundio di "leggere":',a:'leggendo',o:['leggendo','leggando','letto','leggere']},
+  {q:'Gerundio di "dormire":',a:'dormendo',o:['dormendo','dormando','dormito','dormare']},
+  {q:'"Están trabajando" in italiano:',a:'Stanno lavorando.',o:['Stanno lavorando.','Stanno lavorato.','Sono lavorando.','Lavoriamo.']},
+  {q:'"Sto a casa" significa:',a:'Estoy en casa (ahora).',o:['Estoy en casa (ahora).','Soy de casa.','Vivo en casa.','Tengo casa.']},
+],'qstare');
+
+// ═══════════════════════════════════════════════
+// s4 VERBI -ARE
+// ═══════════════════════════════════════════════
+const areVerbs=[
+  ['parlare','hablar','parlo / parli / parla / parliamo / parlate / parlano'],
+  ['mangiare','comer','mangio / mangi / mangia / mangiamo / mangiate / mangiano'],
+  ['lavorare','trabajar','lavoro / lavori / lavora / lavoriamo / lavorate / lavorano'],
+  ['abitare','vivir','abito / abiti / abita / abitiamo / abitate / abitano'],
+  ['studiare','estudiar','studio / studi / studia / studiamo / studiate / studiano'],
+  ['arrivare','llegar','arrivo / arrivi / arriva / arriviamo / arrivate / arrivano'],
+  ['ascoltare','escuchar','ascolto / ascolti / ascolta / ascoltiamo / ascoltate / ascoltano'],
+  ['comprare','comprar','compro / compri / compra / compriamo / comprate / comprano'],
+  ['aspettare','esperar','aspetto / aspetti / aspetta / aspettiamo / aspettate / aspettano'],
+  ['camminare','caminar','cammino / cammini / cammina / camminiamo / camminate / camminano'],
+  ['cercare','buscar','cerco / cerchi / cerca / cerchiamo / cercate / cercano'],
+  ['chiamare','llamar','chiamo / chiami / chiama / chiamiamo / chiamate / chiamano'],
+  ['dimenticare','olvidar','dimentico / dimentichi / dimentica / dimentichiamo / dimenticate / dimenticano'],
+  ['giocare','jugar','gioco / giochi / gioca / giochiamo / giocate / giocano'],
+  ['guardare','mirar/ver','guardo / guardi / guarda / guardiamo / guardate / guardano'],
+  ['incontrare','encontrar','incontro / incontri / incontra / incontriamo / incontrate / incontrano'],
+  ['pagare','pagar','pago / paghi / paga / paghiamo / pagate / pagano'],
+  ['portare','llevar/traer','porto / porti / porta / portiamo / portate / portano'],
+  ['tornare','volver','torno / torni / torna / torniamo / tornate / tornano'],
+  ['trovare','encontrar/hallar','trovo / trovi / trova / troviamo / trovate / trovano'],
+  ['usare','usar','uso / usi / usa / usiamo / usate / usano'],
+  ['visitare','visitar','visito / visiti / visita / visitiamo / visitate / visitano'],
+  ['cambiare','cambiar','cambio / cambi / cambia / cambiamo / cambiate / cambiano'],
+  ['iniziare','empezar','inizio / inizi / inizia / iniziamo / iniziate / iniziano'],
+  ['viaggiare','viajar','viaggio / viaggi / viaggia / viaggiamo / viaggiate / viaggiano'],
+  ['prenotare','reservar','prenoto / prenoti / prenota / prenotiamo / prenotate / prenotano'],
+  ['cucinare','cocinar','cucino / cucini / cucina / cuciniamo / cucinate / cucinano'],
+  ['guidare','conducir','guido / guidi / guida / guidiamo / guidate / guidano'],
+  ['nuotare','nadar','nuoto / nuoti / nuota / nuotiamo / nuotate / nuotano'],
+  ['passare','pasar','passo / passi / passa / passiamo / passate / passano'],
+];
+
+$('s4').innerHTML=
+  card(st('Verbi regolari in -ARE — terminazioni')+
+    tbl(['Persona','Terminazione','Esempio: parlare'],[
+      ['io','-o','parlo'],['tu','-i','parli'],['lui/lei','-a','parla'],
+      ['noi','-iamo','parliamo'],['voi','-ate','parlate'],['loro','-ano','parlano'],
+    ])+rule(`<strong>Attenzione:</strong> verbi in <strong>-care/-gare</strong> aggiungono h davanti a -i: <em>cercare → cerchi, pagare → paghi</em><br>Verbi in <strong>-ciare/-giare</strong> non raddoppiano la i: <em>mangiare → mangi (non mangii)</em>`))+
+  card(st('Lista verbi -ARE (30 verbi)')+
+    tbl(['Verbo','Significado','Presente (io/tu/lui/noi/voi/loro)'],areVerbs.map(([it,es,c])=>[`<strong>${it}</strong>`,es,`<span style="font-size:11px;color:var(--mut)">${c}</span>`])));
+
+// ═══════════════════════════════════════════════
+// s5 VERBI -ERE / -IRE
+// ═══════════════════════════════════════════════
+const ereVerbs=[
+  ['prendere','tomar/coger','prendo / prendi / prende / prendiamo / prendete / prendono'],
+  ['vedere','ver','vedo / vedi / vede / vediamo / vedete / vedono'],
+  ['scrivere','escribir','scrivo / scrivi / scrive / scriviamo / scrivete / scrivono'],
+  ['leggere','leer','leggo / leggi / legge / leggiamo / leggete / leggono'],
+  ['vivere','vivir','vivo / vivi / vive / viviamo / vivete / vivono'],
+  ['mettere','poner','metto / metti / mette / mettiamo / mettete / mettono'],
+  ['chiedere','pedir/preguntar','chiedo / chiedi / chiede / chiediamo / chiedete / chiedono'],
+  ['rispondere','responder','rispondo / rispondi / risponde / rispondiamo / rispondete / rispondono'],
+  ['chiudere','cerrar','chiudo / chiudi / chiude / chiudiamo / chiudete / chiudono'],
+  ['aprire','abrir','apro / apri / apre / apriamo / aprite / aprono'],
+  ['correre','correr','corro / corri / corre / corriamo / correte / corrono'],
+  ['credere','creer','credo / credi / crede / crediamo / credete / credono'],
+  ['perdere','perder','perdo / perdi / perde / perdiamo / perdete / perdono'],
+  ['ricevere','recibir','ricevo / ricevi / riceve / riceviamo / ricevete / ricevono'],
+  ['spendere','gastar','spendo / spendi / spende / spendiamo / spendete / spendono'],
+];
+const ireVerbs=[
+  ['capire','entender','capisco / capisci / capisce / capiamo / capite / capiscono'],
+  ['finire','terminar','finisco / finisci / finisce / finiamo / finite / finiscono'],
+  ['preferire','preferir','preferisco / preferisci / preferisce / preferiamo / preferite / preferiscono'],
+  ['costruire','construir','costruisco / costruisci / costruisce / costruiamo / costruite / costruiscono'],
+  ['dormire','dormir','dormo / dormi / dorme / dormiamo / dormite / dormono'],
+  ['sentire','sentir/oír','sento / senti / sente / sentiamo / sentite / sentono'],
+  ['aprire','abrir','apro / apri / apre / apriamo / aprite / aprono'],
+  ['coprire','cubrir','copro / copri / copre / copriamo / coprite / coprono'],
+  ['partire','partir/salir','parto / parti / parte / partiamo / partite / partono'],
+  ['seguire','seguir','seguo / segui / segue / seguiamo / seguite / seguono'],
+  ['servire','servir','servo / servi / serve / serviamo / servite / servono'],
+  ['vestirsi','vestirse','mi vesto / ti vesti / si veste / ci vestiamo / vi vestite / si vestono'],
+];
+
+$('s5').innerHTML=
+  card(st('Verbi regolari in -ERE — terminazioni')+
+    tbl(['Persona','Terminazione','Esempio: prendere'],[
+      ['io','-o','prendo'],['tu','-i','prendi'],['lui/lei','-e','prende'],
+      ['noi','-iamo','prendiamo'],['voi','-ete','prendete'],['loro','-ono','prendono'],
+    ]))+
+  card(st('Lista verbi -ERE (15 verbi)')+tbl(['Verbo','Significado','Presente'],ereVerbs.map(([it,es,c])=>[`<strong>${it}</strong>`,es,`<span style="font-size:11px;color:var(--mut)">${c}</span>`])))+
+  card(st('Verbi in -IRE — due gruppi')+
+    rule(`<strong>Gruppo 1 (normale):</strong> dormo/dormi/dorme/dormiamo/dormite/dormono<br><strong>Gruppo 2 (-isc-):</strong> capisco/capisci/capisce/capiamo/capite/capiscono<br>Verbi -isc-: capire, finire, preferire, costruire, pulire, spedire, obbedire...`))+
+  card(st('Lista verbi -IRE (12 verbi)')+tbl(['Verbo','Significado','Presente'],ireVerbs.map(([it,es,c])=>[`<strong>${it}</strong>`,es,`<span style="font-size:11px;color:var(--mut)">${c}</span>`])));
+
+// ═══════════════════════════════════════════════
+// s6 IRREGOLARI & RIFLESSIVI
+// ═══════════════════════════════════════════════
+const irrVerbs=[
+  ['andare','ir',{io:'vado',tu:'vai',lui:'va',noi:'andiamo',voi:'andate',loro:'vanno'}],
+  ['fare','hacer',{io:'faccio',tu:'fai',lui:'fa',noi:'facciamo',voi:'fate',loro:'fanno'}],
+  ['venire','venir',{io:'vengo',tu:'vieni',lui:'viene',noi:'veniamo',voi:'venite',loro:'vengono'}],
+  ['potere','poder',{io:'posso',tu:'puoi',lui:'può',noi:'possiamo',voi:'potete',loro:'possono'}],
+  ['volere','querer',{io:'voglio',tu:'vuoi',lui:'vuole',noi:'vogliamo',voi:'volete',loro:'vogliono'}],
+  ['dovere','deber',{io:'devo',tu:'devi',lui:'deve',noi:'dobbiamo',voi:'dovete',loro:'devono'}],
+  ['sapere','saber',{io:'so',tu:'sai',lui:'sa',noi:'sappiamo',voi:'sapete',loro:'sanno'}],
+  ['uscire','salir',{io:'esco',tu:'esci',lui:'esce',noi:'usciamo',voi:'uscite',loro:'escono'}],
+  ['tenere','tener/sostener',{io:'tengo',tu:'tieni',lui:'tiene',noi:'teniamo',voi:'tenete',loro:'tengono'}],
+  ['rimanere','quedarse',{io:'rimango',tu:'rimani',lui:'rimane',noi:'rimaniamo',voi:'rimanete',loro:'rimangono'}],
+  ['scegliere','elegir',{io:'scelgo',tu:'scegli',lui:'sceglie',noi:'scegliamo',voi:'scegliete',loro:'scelgono'}],
+  ['tradurre','traducir',{io:'traduco',tu:'traduci',lui:'traduce',noi:'traduciamo',voi:'traducete',loro:'traducono'}],
+];
+
+$('s6').innerHTML=
+  card(st('Verbi irregolari — modali e di uso frequente')+
+    `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:8px">${irrVerbs.map(([it,es,c])=>`<div class="mc" style="text-align:left;padding:12px"><div style="font-weight:500;font-size:14px">${it} <span style="font-size:12px;color:var(--mut)">— ${es}</span></div><div style="font-size:12px;color:var(--mut);margin-top:4px">io: <strong>${c.io}</strong> · tu: <strong>${c.tu}</strong><br>lui: <strong>${c.lui}</strong> · noi: <strong>${c.noi}</strong><br>voi: <strong>${c.voi}</strong> · loro: <strong>${c.loro}</strong></div></div>`).join('')}</div>`)+
+  card(st('Verbi riflessivi — verbi pronominali')+
+    rule(`I verbi riflessivi si coniugano con i pronomi riflessivi: <strong>mi, ti, si, ci, vi, si</strong><br>Si usano quando il soggetto fa l'azione su se stesso: <em>Mi lavo le mani. Si veste.</em>`)+
+    tbl(['Persona','Pronome','Esempio: alzarsi'],[
+      ['io','mi','mi alzo'],['tu','ti','ti alzi'],['lui/lei','si','si alza'],
+      ['noi','ci','ci alziamo'],['voi','vi','vi alzate'],['loro','si','si alzano'],
+    ]))+
+  card(st('Verbi riflessivi comuni')+mcg([
+    ['alzarsi','levantarse','Mi alzo alle 7.'],
+    ['svegliarsi','despertarse','Mi sveglio presto.'],
+    ['addormentarsi','dormirse','Mi addormento tardi.'],
+    ['lavarsi','lavarse','Mi lavo le mani.'],
+    ['vestirsi','vestirse','Mi vesto in fretta.'],
+    ['togliersi','quitarse','Mi tolgo la giacca.'],
+    ['mettersi','ponerse','Mi metto il cappotto.'],
+    ['chiamarsi','llamarse','Mi chiamo Isa.'],
+    ['sentirsi','sentirse','Come ti senti?'],
+    ['sedersi','sentarse','Si siede vicino a me.'],
+    ['fermarsi','pararse/quedarse','Mi fermo qui.'],
+    ['trovarsi','encontrarse','Come ti trovi a Barcellona?'],
+    ['divertirsi','divertirse','Mi diverto molto.'],
+    ['annoiarsi','aburrirse','Mi annoio.'],
+    ['preoccuparsi','preocuparse','Non ti preoccupare!'],
+  ]));
+
+// ═══════════════════════════════════════════════
+// s7 CONIUGAZIONE INTERATTIVA
+// ═══════════════════════════════════════════════
+const allVerbs=[
+  ['essere','ser/estar','irr',{io:'sono',tu:'sei',lui:'è',noi:'siamo',voi:'siete',loro:'sono'}],
+  ['avere','tener/haber','irr',{io:'ho',tu:'hai',lui:'ha',noi:'abbiamo',voi:'avete',loro:'hanno'}],
+  ['stare','estar (estado)','irr',{io:'sto',tu:'stai',lui:'sta',noi:'stiamo',voi:'state',loro:'stanno'}],
+  ['andare','ir','irr',{io:'vado',tu:'vai',lui:'va',noi:'andiamo',voi:'andate',loro:'vanno'}],
+  ['fare','hacer','irr',{io:'faccio',tu:'fai',lui:'fa',noi:'facciamo',voi:'fate',loro:'fanno'}],
+  ['venire','venir','irr',{io:'vengo',tu:'vieni',lui:'viene',noi:'veniamo',voi:'venite',loro:'vengono'}],
+  ['potere','poder','irr',{io:'posso',tu:'puoi',lui:'può',noi:'possiamo',voi:'potete',loro:'possono'}],
+  ['volere','querer','irr',{io:'voglio',tu:'vuoi',lui:'vuole',noi:'vogliamo',voi:'volete',loro:'vogliono'}],
+  ['dovere','deber','irr',{io:'devo',tu:'devi',lui:'deve',noi:'dobbiamo',voi:'dovete',loro:'devono'}],
+  ['sapere','saber','irr',{io:'so',tu:'sai',lui:'sa',noi:'sappiamo',voi:'sapete',loro:'sanno'}],
+  ['uscire','salir','irr',{io:'esco',tu:'esci',lui:'esce',noi:'usciamo',voi:'uscite',loro:'escono'}],
+  ['tenere','tener','irr',{io:'tengo',tu:'tieni',lui:'tiene',noi:'teniamo',voi:'tenete',loro:'tengono'}],
+  ['rimanere','quedarse','irr',{io:'rimango',tu:'rimani',lui:'rimane',noi:'rimaniamo',voi:'rimanete',loro:'rimangono'}],
+  ['scegliere','elegir','irr',{io:'scelgo',tu:'scegli',lui:'sceglie',noi:'scegliamo',voi:'scegliete',loro:'scelgono'}],
+  ['parlare','hablar','-are',{io:'parlo',tu:'parli',lui:'parla',noi:'parliamo',voi:'parlate',loro:'parlano'}],
+  ['lavorare','trabajar','-are',{io:'lavoro',tu:'lavori',lui:'lavora',noi:'lavoriamo',voi:'lavorate',loro:'lavorano'}],
+  ['abitare','vivir','-are',{io:'abito',tu:'abiti',lui:'abita',noi:'abitiamo',voi:'abitate',loro:'abitano'}],
+  ['studiare','estudiar','-are',{io:'studio',tu:'studi',lui:'studia',noi:'studiamo',voi:'studiate',loro:'studiano'}],
+  ['mangiare','comer','-are',{io:'mangio',tu:'mangi',lui:'mangia',noi:'mangiamo',voi:'mangiate',loro:'mangiano'}],
+  ['comprare','comprar','-are',{io:'compro',tu:'compri',lui:'compra',noi:'compriamo',voi:'comprate',loro:'comprano'}],
+  ['trovare','encontrar','-are',{io:'trovo',tu:'trovi',lui:'trova',noi:'troviamo',voi:'trovate',loro:'trovano'}],
+  ['tornare','volver','-are',{io:'torno',tu:'torni',lui:'torna',noi:'torniamo',voi:'tornate',loro:'tornano'}],
+  ['cercare','buscar','-are',{io:'cerco',tu:'cerchi',lui:'cerca',noi:'cerchiamo',voi:'cercate',loro:'cercano'}],
+  ['giocare','jugar','-are',{io:'gioco',tu:'giochi',lui:'gioca',noi:'giochiamo',voi:'giocate',loro:'giocano'}],
+  ['prendere','tomar','-ere',{io:'prendo',tu:'prendi',lui:'prende',noi:'prendiamo',voi:'prendete',loro:'prendono'}],
+  ['vedere','ver','-ere',{io:'vedo',tu:'vedi',lui:'vede',noi:'vediamo',voi:'vedete',loro:'vedono'}],
+  ['scrivere','escribir','-ere',{io:'scrivo',tu:'scrivi',lui:'scrive',noi:'scriviamo',voi:'scrivete',loro:'scrivono'}],
+  ['leggere','leer','-ere',{io:'leggo',tu:'leggi',lui:'legge',noi:'leggiamo',voi:'leggete',loro:'leggono'}],
+  ['mettere','poner','-ere',{io:'metto',tu:'metti',lui:'mette',noi:'mettiamo',voi:'mettete',loro:'mettono'}],
+  ['chiedere','pedir','-ere',{io:'chiedo',tu:'chiedi',lui:'chiede',noi:'chiediamo',voi:'chiedete',loro:'chiedono'}],
+  ['rispondere','responder','-ere',{io:'rispondo',tu:'rispondi',lui:'risponde',noi:'rispondiamo',voi:'rispondete',loro:'rispondono'}],
+  ['capire','entender','-ire',{io:'capisco',tu:'capisci',lui:'capisce',noi:'capiamo',voi:'capite',loro:'capiscono'}],
+  ['finire','terminar','-ire',{io:'finisco',tu:'finisci',lui:'finisce',noi:'finiamo',voi:'finite',loro:'finiscono'}],
+  ['preferire','preferir','-ire',{io:'preferisco',tu:'preferisci',lui:'preferisce',noi:'preferiamo',voi:'preferite',loro:'preferiscono'}],
+  ['dormire','dormir','-ire',{io:'dormo',tu:'dormi',lui:'dorme',noi:'dormiamo',voi:'dormite',loro:'dormono'}],
+  ['sentire','sentir','-ire',{io:'sento',tu:'senti',lui:'sente',noi:'sentiamo',voi:'sentite',loro:'sentono'}],
+  ['partire','partir/salir','-ire',{io:'parto',tu:'parti',lui:'parte',noi:'partiamo',voi:'partite',loro:'partono'}],
+  ['seguire','seguir','-ire',{io:'seguo',tu:'segui',lui:'segue',noi:'seguiamo',voi:'seguite',loro:'seguono'}],
+];
+const tcls={'irr':'tirr','-are':'tare','-ere':'tere','-ire':'tire'};
+const tlbl={'irr':'irregolare','-are':'-are','-ere':'-ere','-ire':'-ire'};
+window.ci=0;
+function buildConj(){
+  const v=allVerbs[window.ci],c=v[3];
+  $('s7').innerHTML=
+    card(st('Selecciona un verbo')+`<div class="vsel">${allVerbs.map((x,i)=>`<button class="${i===window.ci?'on':''}" onclick="window.ci=${i};buildConj()">${x[0]}</button>`).join('')}</div>`)+
+    card(st(`${v[0]} — ${v[1]} &nbsp;<span class="tag ${tcls[v[2]]}">${tlbl[v[2]]}</span>`)+cg(c));
+}
+buildConj();
+
+// ═══════════════════════════════════════════════
+// s8 C'È / CI SONO
+// ═══════════════════════════════════════════════
+$('s8').innerHTML=
+  card(st("C'è / Ci sono — hay")+
+    rule(`<strong>C'è</strong> + singolare = hay → <em>C'è un bar qui vicino.</em><br><strong>Ci sono</strong> + plurale = hay → <em>Ci sono molti studenti.</em><br><strong>Non c'è / Non ci sono</strong> = no hay → <em>Non c'è parcheggio. Non ci sono posti.</em><br><strong>C'è? / Ci sono?</strong> = ¿Hay? → <em>C'è il professore? Ci sono posti liberi?</em><br><strong>Dov'è? / Dove sono?</strong> = ¿Dónde está/están? → <em>Dov'è il bagno? Dove sono i miei occhiali?</em>`))+
+  card(st('Esempi in contesto')+
+    tbl(['Italiano','Español'],[
+      ["C'è una farmacia qui vicino?","¿Hay una farmacia cerca?"],
+      ["Sì, c'è una farmacia in piazza.","Sí, hay una farmacia en la plaza."],
+      ["Ci sono molti ristoranti in centro.","Hay muchos restaurantes en el centro."],
+      ["Non c'è posto sul treno.","No hay sitio en el tren."],
+      ["Non ci sono biglietti disponibili.","No hay entradas disponibles."],
+      ["Quante persone ci sono?","¿Cuántas personas hay?"],
+      ["Dov'è la stazione?","¿Dónde está la estación?"],
+      ["Dove sono i miei occhiali?","¿Dónde están mis gafas?"],
+      ["C'è qualcosa da mangiare?","¿Hay algo de comer?"],
+      ["Non c'è niente di interessante.","No hay nada interesante."],
+    ]))+
+  card(st("Pratica — c'è, ci sono, dov'è, dove sono?")+'<div id="zcce"></div><div style="display:flex;gap:8px;margin-top:10px"><button class="btn" id="bcce">Comprobar</button><button class="btn" id="brce">Reiniciar</button></div><div class="fb" id="fbce" style="text-align:left;margin-top:8px"></div>')+
+  card(st("Quiz c'è / ci sono")+'<div id="qcce"></div>');
+buildFill([
+  {b:'',a:"C'è",e:'un bar vicino alla scuola.'},
+  {b:'',a:'Ci sono',e:'molti studenti in classe.'},
+  {b:'Non',a:"c'è",e:'parcheggio in questa via.'},
+  {b:'',a:"C'è",e:'qualcosa da mangiare?'},
+  {b:'',a:'Ci sono',e:'tre bagni in questo appartamento.'},
+  {b:'Non',a:'ci sono',e:'biglietti per lo spettacolo.'},
+  {b:'',a:"Dov'è",e:'il bagno, per favore?'},
+  {b:'',a:'Dove sono',e:'i miei occhiali?'},
+],'zcce','bcce','brce','fbce');
+inlineQ([
+  {q:"___ una farmacia qui vicino?",a:"C'è",o:["C'è","Ci sono","Non c'è","Dov'è"]},
+  {q:"___ molti studenti in classe.",a:"Ci sono",o:["C'è","Ci sono","Non c'è","Non ci sono"]},
+  {q:"___ posto sul treno? (negativo sing.)",a:"Non c'è",o:["C'è","Ci sono","Non c'è","Non ci sono"]},
+  {q:"___ la stazione, per favore?",a:"Dov'è",o:["Dov'è","Dove sono","C'è","Ci sono"]},
+  {q:"___ i miei libri? (domanda pl.)",a:"Dove sono",o:["Dov'è","Dove sono","C'è","Ci sono"]},
+  {q:"___ biglietti per il concerto. (negativo pl.)",a:"Non ci sono",o:["C'è","Ci sono","Non c'è","Non ci sono"]},
+  {q:"___ qualcosa di bello da vedere qui?",a:"C'è",o:["C'è","Ci sono","Dov'è","Dove sono"]},
+],'qcce');
+
+// ═══════════════════════════════════════════════
+// s9 ARTICOLI
+// ═══════════════════════════════════════════════
+$('s9').innerHTML=
+  card(st('Articoli determinativi — il/lo/la/l\'/i/gli/le')+
+    rule(`<strong>Regola:</strong> il/i → masc. consonante &nbsp;|&nbsp; lo/gli → masc. s+cons, z, gn, ps, x &nbsp;|&nbsp; l\'/ → m/f vocale &nbsp;|&nbsp; la/le → femminile<br><strong>Attenzione:</strong> si usa l'articolo con: titoli (<em>il professor Rossi</em>), nomi geografici (<em>l'Italia, il Po</em>), parti del corpo con possessivo (<em>mi lavo le mani</em>), lingua (<em>parlo l'italiano</em>)`)+
+    tbl(['Artículo','N.','G.','Uso','Ejemplo'],[
+      ['il','s.','m.','consonante','il libro, il cane, il treno'],
+      ['lo','s.','m.','s+cons, z, gn, ps','lo studente, lo zaino, lo gnomo'],
+      ["l'",'s.','m/f','vocale',"l'amico, l'amica, l'aereo, l'ora"],
+      ['la','s.','f.','consonante','la casa, la ragazza, la scuola'],
+      ['i','pl.','m.','consonante','i libri, i cani, i treni'],
+      ['gli','pl.','m.','vocale/s+cons/z/gn','gli studenti, gli amici, gli zaini'],
+      ['le','pl.','f.','tutte','le case, le ragazze, le ore'],
+    ]))+
+  card(st('Articoli indeterminativi + partitivi')+
+    tbl(['Artículo','Uso','Esempio'],[
+      ['un','m. cons/vocale','un libro, un amico, un errore'],
+      ['uno','m. s+cons, z, gn',"uno studente, uno zaino, uno gnocco"],
+      ['una','f. consonante','una casa, una ragazza, una città'],
+      ["un'",'f. vocale',"un'amica, un'idea, un'ora"],
+      ['del/dello/della/dell\'/dei/degli/delle','partitivo (del/de la/de los...)',"Vorrei del pane, dell'acqua, delle mele."],
+    ]))+
+  card(st('Quiz articoli')+'<div id="qart"></div>');
+inlineQ([
+  {q:'___ libro è sul tavolo.',a:'Il',o:['Il','Lo','La',"L'"]},
+  {q:'___ studente è bravo.',a:'Lo',o:['Il','Lo','La',"L'"]},
+  {q:"___ amica di Maria è simpatica.",a:"L'",o:['Il','Lo','La',"L'"]},
+  {q:'___ zaino è pesante.',a:'Lo',o:['Il','Lo','La',"L'"]},
+  {q:'___ casa è grande.',a:'La',o:['Il','Lo','La',"L'"]},
+  {q:"___ aereo parte alle 10.",a:"L'",o:['Il','Lo','La',"L'"]},
+  {q:'Ho ___ cane.',a:'un',o:['un','uno','una',"un'"]},
+  {q:'È ___ studente brillante.',a:'uno',o:['un','uno','una',"un'"]},
+  {q:'Cerco ___ casa in centro.',a:'una',o:['un','uno','una',"un'"]},
+  {q:"È ___ ottima idea!",a:"un'",o:['un','uno','una',"un'"]},
+  {q:'Vorrei ___ pane, grazie.',a:'del',o:['del','di','il','un']},
+  {q:'Vorrei ___ mele.',a:'delle',o:['delle','le','di','una']},
+],'qart');
+
+// ═══════════════════════════════════════════════
+// s10 GENERE & PLURALE
+// ═══════════════════════════════════════════════
+$('s10').innerHTML=
+  card(st('Genere dei nomi — regole')+
+    tbl(['Terminación','Género','Ejemplo','Plurale'],[
+      ['–o','m.','libro, ragazzo, cane','–i: libri, ragazzi, cani'],
+      ['–a','f.','casa, ragazza, scuola','–e: case, ragazze, scuole'],
+      ['–e','m. o f.','padre(m), madre(f), lezione(f)','–i: padri, madri, lezioni'],
+      ['–ione','f.','lezione, stazione, azione','–i: lezioni, stazioni'],
+      ['–ore','m.','dottore, professore, colore','–i: dottori, professori'],
+      ['–tà/–tù','f. (inv.)','città, università, virtù','invariabile'],
+      ['–si','f. (inv.)','crisi, analisi, tesi','invariabile'],
+      ['–ista','m./f.','pianista, artista, turista','–i/–e: pianisti/pianiste'],
+    ]))+
+  card(st('Nomi irregolari e maschili in –a')+
+    tbl(['Singolare','Plurale','Nota'],[
+      ['la mano','le mani','femminile! (eccezione)'],
+      ['il braccio','le braccia','pl. femminile'],
+      ['il ginocchio','le ginocchia','pl. femminile'],
+      ['l\'uovo','le uova','pl. femminile'],
+      ['il dito','le dita','pl. femminile'],
+      ['uomo','uomini','irregolare'],
+      ['il problema','i problemi','maschile in –a'],
+      ['il tema','i temi','maschile in –a'],
+      ['il programma','i programmi','maschile in –a'],
+      ['la foto(grafia)','le foto','invariabile (troncato)'],
+      ['la moto(cicletta)','le moto','invariabile'],
+    ]))+
+  card(st('Quiz genere & plurale')+'<div id="qgen"></div>');
+inlineQ([
+  {q:'Plurale di "libro"?',a:'libri',o:['libri','libre','libra','libros']},
+  {q:'Plurale di "lezione"?',a:'lezioni',o:['lezioni','leziones','lezionni','lezione']},
+  {q:'"La mano" al plurale?',a:'le mani',o:['le mani','i mani','le manos','i mano']},
+  {q:'Genere di "problema"?',a:'maschile',o:['maschile','femminile']},
+  {q:'Plurale di "amico"?',a:'amici',o:['amici','amicos','amiche','amichi']},
+  {q:'Plurale di "amica"?',a:'amiche',o:['amiche','amici','amicas','amike']},
+  {q:'Plurale di "città"?',a:'città (invariabile)',o:['città (invariabile)','città','le cità','le cittas']},
+  {q:'"Il braccio" al plurale:',a:'le braccia',o:['le braccia','i bracci','i braccio','le bracci']},
+  {q:'Plurale di "uomo"?',a:'uomini',o:['uomini','uomanos','uomes','uomnes']},
+  {q:'Genere di "foto"?',a:'femminile',o:['femminile','maschile']},
+],'qgen');
+
+// ═══════════════════════════════════════════════
+// s11 AGGETTIVI
+// ═══════════════════════════════════════════════
+$('s11').innerHTML=
+  card(st('Concordanza aggettivi + posizione')+
+    rule(`L'aggettivo concorda in genere e numero con il nome.<br><strong>Posizione normale:</strong> dopo il nome → <em>una ragazza simpatica, un libro interessante</em><br><strong>Prima del nome (valore affettivo/stilistico):</strong> bello, brutto, buono, cattivo, grande, piccolo, vecchio, giovane → <em>un bel giorno, una bella ragazza</em><br><strong>Bello davanti al nome</strong> segue le regole dell'articolo: bel/bello/bella/bell'/bei/begli/belle`)+
+    tbl(['Tipo','M. sing.','F. sing.','M. pl.','F. pl.'],[
+      ['–o/–a','bello','bella','belli','belle'],
+      ['–e/–e','grande','grande','grandi','grandi'],
+      ['–o/–a','piccolo','piccola','piccoli','piccole'],
+    ]))+
+  card(st('Aggettivi qualificativi A1+')+mcg([
+    ['bello/a','bonito/a','un bel ragazzo'],['brutto/a','feo/a','tempo brutto'],
+    ['grande','grande','una grande città'],['piccolo/a','pequeño/a','un piccolo errore'],
+    ['vecchio/a','viejo/a','un palazzo vecchio'],['nuovo/a','nuevo/a','una macchina nuova'],
+    ['buono/a','bueno/a','un buon ristorante'],['cattivo/a','malo/a','cattivo tempo'],
+    ['simpatico/a','simpático/a','persona simpatica'],['antipatico/a','antipático/a','è antipatico'],
+    ['stanco/a','cansado/a','sono stanca'],['contento/a','contento/a','sono contenta!'],
+    ['triste','triste','è triste'],['arrabbiato/a','enfadado/a','è arrabbiato'],
+    ['preoccupato/a','preocupado/a','sei preoccupata?'],['sorpreso/a','sorprendido/a','sono sorpresa!'],
+    ['annoiato/a','aburrido/a','è annoiato'],['emozionato/a','emocionado/a','sono emozionata'],
+    ['alto/a','alto/a','è alta'],['basso/a','bajo/a','è basso'],
+    ['magro/a','delgado/a','è magra'],['robusto/a','robusto/a','è robusto'],
+    ['giovane','joven','è giovane'],['anziano/a','anciano/a','è anziana'],
+    ['facile','fácil','è facile'],['difficile','difícil','è molto difficile'],
+    ['interessante','interesante','argomento interessante'],['noioso/a','aburrido/a','film noioso'],
+    ['utile','útil','è molto utile'],['inutile','inútile','è inutile'],
+    ['libero/a','libre/libre','sei libera stasera?'],['occupato/a','ocupado/a','sono occupata'],
+    ['lontano/a','lejos/lejano','è lontano da qui?'],['vicino/a','cerca/cercano','è vicino alla stazione'],
+  ]))+
+  card(st('Aggettivi possessivi')+
+    tbl(['','M. sing.','F. sing.','M. pl.','F. pl.'],[
+      ['io','mio','mia','miei','mie'],
+      ['tu','tuo','tua','tuoi','tue'],
+      ['lui/lei','suo','sua','suoi','sue'],
+      ['noi','nostro','nostra','nostri','nostre'],
+      ['voi','vostro','vostra','vostri','vostre'],
+      ['loro','loro','loro','loro','loro'],
+    ])+rule(`Con nomi di famiglia singolari si omette l'articolo: <em>mio padre, tua madre, suo fratello, nostra sorella</em><br>Eccezione: con suffissi affettivi → <em>il mio papà, la mia mamma</em>`));
+
+// ═══════════════════════════════════════════════
+// s12 PRONOMI & AVVERBI
+// ═══════════════════════════════════════════════
+$('s12').innerHTML=
+  card(st('Pronomi personali soggetto')+
+    tbl(['Italiano','Español','Nota'],[
+      ['io','yo','si omette spesso in italiano'],
+      ['tu','tú','—'],
+      ['lui / lei','él / ella','anche: egli/ella (formale)'],
+      ['Lei','Usted','maiuscola = formale'],
+      ['noi','nosotros','—'],
+      ['voi','vosotros','—'],
+      ['loro','ellos/ellas','—'],
+    ])+rule(`In italiano il pronome soggetto si omette spesso perché la desinenza del verbo indica la persona: <em>Parlo italiano.</em> (non "io parlo")<br>Si usa per enfasi o contrasto: <em>Io studio, tu no!</em>`))+
+  card(st('Pronomi diretti (lo/la/li/le...)')+
+    tbl(['Persona','Complemento diretto','Esempio'],[
+      ['io','mi','Lui mi chiama.'],
+      ['tu','ti','Ti aspetto.'],
+      ['lui/lei','lo / la','Lo vedo. La chiamo.'],
+      ['noi','ci','Ci invitano.'],
+      ['voi','vi','Vi aspettiamo.'],
+      ['loro','li / le','Li conosco. Le saluto.'],
+    ]))+
+  card(st('Avverbi di frequenza e di luogo')+mcg([
+    ['sempre','siempre','Lavoro sempre di mattina.'],
+    ['spesso','a menudo','Mangio spesso la pizza.'],
+    ['a volte','a veces','A volte studio la sera.'],
+    ['qualche volta','alguna vez','Qualche volta vado al cinema.'],
+    ['raramente','raramente','Raramente bevo alcolici.'],
+    ['mai','nunca','Non vado mai al lavoro in macchina.'],
+    ['già','ya','Ho già mangiato.'],
+    ['ancora','todavía/aún','Non ho ancora finito.'],
+    ['non... ancora','todavía no','Non sono ancora pronta.'],
+    ['non... più','ya no','Non abito più a Madrid.'],
+    ['qui / qua','aquí','Abito qui vicino.'],
+    ['lì / là','allí','È lì, sulla sedia.'],
+    ['vicino','cerca','La farmacia è vicino.'],
+    ['lontano','lejos','È lontano da qui?'],
+    ['sopra','arriba/encima','Il libro è sopra.'],
+    ['sotto','debajo/abajo','È sotto il tavolo.'],
+    ['dentro','dentro','È dentro la borsa.'],
+    ['fuori','fuera','Aspetto fuori.'],
+  ]));
+
+// ═══════════════════════════════════════════════
+// s13 PREPOSIZIONI
+// ═══════════════════════════════════════════════
+$('s13').innerHTML=
+  card(st('Preposizioni semplici')+mcg([
+    ['in','lugar, país, región','Vivo in Italia. Sono in casa.'],
+    ['a','ciudad, destino, hora','Vado a Roma. Sono a scuola. Alle 9.'],
+    ['di','origen, posesión, materia','Sono di Barcellona. Il libro di Marco. Di lana.'],
+    ['da','desde, hacia, duración, uso','Da Milano. Vado dal medico. Da un anno. Da bere.'],
+    ['con','compañía, medio, manera','Con amici. Con il treno. Con calma.'],
+    ['per','para, por, duración futura','Per imparare. Parto per Roma. Per tre giorni.'],
+    ['su','sobre, en (medios)','Sul tavolo. Su internet. Sulla stampa.'],
+    ['tra/fra','entre, dentro de','Tra amici. Tra cinque minuti.'],
+    ['senza','sin','Caffè senza zucchero. Senza problemi.'],
+    ['dopo','después de','Dopo la lezione. Dopo di te.'],
+    ['prima di','antes de','Prima di mangiare. Prima delle 9.'],
+    ['durante','durante','Durante la lezione.'],
+    ['verso','hacia, alrededor de (hora)','Verso le 8. Verso il centro.'],
+    ['fino a','hasta','Fino alla stazione. Fino alle 5.'],
+    ['vicino a','cerca de','Vicino alla scuola.'],
+    ['lontano da','lejos de','Lontano dal centro.'],
+  ]))+
+  card(st('Preposizioni articolate — tabella completa')+
+    tbl(['prep.','il','lo','la',"l'",'i','gli','le'],[
+      ['di','del','dello','della',"dell'",'dei','degli','delle'],
+      ['a','al','allo','alla',"all'",'ai','agli','alle'],
+      ['da','dal','dallo','dalla',"dall'",'dai','dagli','dalle'],
+      ['in','nel','nello','nella',"nell'",'nei','negli','nelle'],
+      ['su','sul','sullo','sulla',"sull'",'sui','sugli','sulle'],
+    ]))+
+  card(st('Usi particolari di IN e A')+
+    tbl(['Con IN','Con A'],[
+      ['in + paese: in Italia, in Francia','a + città: a Roma, a Madrid'],
+      ['in + luogo chiuso: in casa, in ufficio','a casa (eccez.), a scuola'],
+      ['in + mezzo di trasporto: in macchina, in treno','a piedi, a cavallo'],
+      ['in + stagione: in estate, in inverno','—'],
+    ]))+
+  card(st('Pratica preposizioni')+'<div id="zprep"></div><div style="display:flex;gap:8px;margin-top:10px"><button class="btn" id="bcp">Comprobar</button><button class="btn" id="brp">Reiniciar</button></div><div class="fb" id="fbp" style="text-align:left;margin-top:8px"></div>');
+buildFill([
+  {b:'Vado',a:'a',e:'Roma domani mattina.'},{b:'Abito',a:'in',e:'Spagna, a Barcellona.'},
+  {b:'Studio italiano',a:'da',e:'sei mesi.'},{b:'Vado al bar',a:'con',e:'i miei colleghi.'},
+  {b:'Arrivo',a:'tra',e:'dieci minuti.'},{b:'Studio',a:'per',e:'imparare bene.'},
+  {b:'Il quaderno è',a:'sul',e:'banco.'},{b:'Vengo',a:'di',e:'Barcellona.'},
+  {b:'Aspettami',a:'fuori',e:'dalla scuola.'},{b:'Torno a casa',a:'dopo',e:'la lezione.'},
+  {b:'Vado',a:'dal',e:'medico domani.'},{b:'Il volo parte',a:'verso',e:'le 8 di sera.'},
+],'zprep','bcp','brp','fbp');
+
+// ═══════════════════════════════════════════════
+// s14 NUMERI & ORA
+// ═══════════════════════════════════════════════
+$('s14').innerHTML=
+  card(st('Numeri cardinali 0–1000')+
+    `<div class="grid4">${[[0,'zero'],[1,'uno'],[2,'due'],[3,'tre'],[4,'quattro'],[5,'cinque'],[6,'sei'],[7,'sette'],[8,'otto'],[9,'nove'],[10,'dieci'],[11,'undici'],[12,'dodici'],[13,'tredici'],[14,'quattordici'],[15,'quindici'],[16,'sedici'],[17,'diciassette'],[18,'diciotto'],[19,'diciannove'],[20,'venti'],[21,'ventuno'],[22,'ventidue'],[23,'ventitré'],[28,'ventotto'],[30,'trenta'],[31,'trentuno'],[40,'quaranta'],[50,'cinquanta'],[60,'sessanta'],[70,'settanta'],[80,'ottanta'],[90,'novanta'],[100,'cento'],[101,'centouno'],[200,'duecento'],[500,'cinquecento'],[1000,'mille'],[2000,'duemila']].map(([n,w])=>`<div class="mc"><div class="mc-it">${w}</div><div class="mc-es">${n}</div></div>`).join('')}</div>`)+
+  card(st('Numeri ordinali + date')+
+    tbl(['N.','Ordinale','Uso'],[
+      ['1°','primo/a','il primo maggio, il primo piano'],
+      ['2°','secondo/a','il secondo piano, la seconda volta'],
+      ['3°','terzo/a','il terzo giorno'],
+      ['4°–10°','quarto... decimo','—'],
+      ['11°+','undicesimo, dodicesimo...','dal 2° in poi si aggiunge -esimo'],
+    ])+rule(`<strong>Date:</strong> il + numero + mese → <em>Oggi è il 19 maggio. Il mio compleanno è il 3 marzo.</em><br>Eccezione: il primo del mese → <em>Il primo gennaio.</em>`))+
+  card(st('Che ora è? / Che ore sono?')+
+    rule(`<strong>È l'una.</strong> solo per 1:00 &nbsp;|&nbsp; <strong>Sono le + numero</strong> per il resto<br><strong>È mezzogiorno / mezzanotte.</strong> per 12:00 / 00:00<br><strong>e mezza</strong> = y media &nbsp;|&nbsp; <strong>e un quarto</strong> = y cuarto &nbsp;|&nbsp; <strong>meno un quarto</strong> = menos cuarto<br><strong>di mattina / di pomeriggio / di sera / di notte</strong> = por la mañana/tarde/noche`)+
+    tbl(['Ora','Come si dice'],[
+      ['1:00',"È l'una."],['2:00','Sono le due.'],['12:00','È mezzogiorno.'],
+      ['00:00','È mezzanotte.'],['3:30','Sono le tre e mezza.'],
+      ['4:15','Sono le quattro e un quarto.'],['5:45','Sono le sei meno un quarto.'],
+      ['8:00','Sono le otto in punto.'],['20:30','Sono le otto e mezza di sera.'],
+    ]))+
+  card(st('Giorni, mesi, stagioni')+
+    tbl(['Giorni','Mesi','Stagioni'],[
+      ['lunedì','gennaio','primavera (f.)'],
+      ['martedì','febbraio','estate (f.)'],
+      ['mercoledì','marzo','autunno (m.)'],
+      ['giovedì','aprile','inverno (m.)'],
+      ['venerdì','maggio','—'],
+      ['sabato','giugno','—'],
+      ['domenica','luglio / agosto / settembre / ottobre / novembre / dicembre','—'],
+    ]));
+
+// ═══════════════════════════════════════════════
+// s15 LUOGHI
+// ═══════════════════════════════════════════════
+$('s15').innerHTML=card(st('Luoghi comuni + preposizione corretta')+mcg([
+  ["il supermercato",'supermercado','Vado al supermercato.'],
+  ['il bar','bar/cafetería','Prendo un caffè al bar.'],
+  ["l'EOI / la scuola",'la EOI / la escuela',"Sono all'EOI. Vado a scuola."],
+  ["l'università",'la universidad',"Studio all'università."],
+  ["l'ospedale",'hospital','Sono in ospedale.'],
+  ['la stazione','estación de tren','Sono alla stazione.'],
+  ["l'aeroporto",'aeropuerto',"Vado all'aeroporto."],
+  ['la biblioteca','biblioteca','Studio in biblioteca.'],
+  ['la piazza','plaza','Ci incontriamo in piazza.'],
+  ["l'ufficio",'oficina','Lavoro in ufficio.'],
+  ['la casa','casa','Sono a casa.'],
+  ['il parco','parque','Cammino nel parco.'],
+  ['il ristorante','restaurante','Mangio al ristorante.'],
+  ['la farmacia','farmacia','Vado in farmacia.'],
+  ['la banca','banco','Sono in banca.'],
+  ['il mercato','mercado','Compro al mercato.'],
+  ['la palestra','gimnasio','Vado in palestra.'],
+  ['il cinema','cine','Andiamo al cinema?'],
+  ['il teatro','teatro','Stasera andiamo a teatro.'],
+  ['la spiaggia','playa','In spiaggia.'],
+  ['la montagna','montaña','In montagna.'],
+  ['il negozio','la tienda','Al negozio.'],
+  ['il centro commerciale','el centro comercial','Al centro commerciale.'],
+  ['la posta','correos','Vado alla posta.'],
+  ['il medico / il dottore','el médico',"Vado dal medico."],
+  ["l'edicola",'el quiosco',"All'edicola."],
+  ['il parrucchiere','la peluquería','Dal parrucchiere.'],
+  ['il tabaccaio','el estanco','Dal tabaccaio.'],
+]));
+
+// ═══════════════════════════════════════════════
+// s16 ABBIGLIAMENTO
+// ═══════════════════════════════════════════════
+$('s16').innerHTML=
+  card(st('Abbigliamento — ropa')+mcg([
+    ['la maglietta','la camiseta','una maglietta bianca'],
+    ['la canottiera','la camiseta de tirantes','una canottiera estiva'],
+    ['la camicia','la camisa','una camicia a righe'],
+    ['il maglione / la maglia','el jersey/suéter','un maglione di lana'],
+    ['la felpa','la sudadera','una felpa con cappuccio'],
+    ['la giacca','la chaqueta/americana','una giacca elegante'],
+    ['il cappotto','el abrigo','un cappotto pesante'],
+    ['il giubbotto / l\'anorak','la cazadora/anorak','un giubbotto impermeabile'],
+    ['i pantaloni','los pantalones','pantaloni neri'],
+    ['i jeans','los vaqueros','jeans stretti'],
+    ['la gonna','la falda','una gonna lunga'],
+    ['il vestito','el vestido (mujer)/traje','un vestito elegante'],
+    ['il completo','el traje (hombre)','un completo grigio'],
+    ['la tuta','el chándal','una tuta sportiva'],
+    ['il pigiama','el pijama','il pigiama estivo'],
+    ['gli shorts / i pantaloncini','los pantalones cortos','pantaloncini estivi'],
+    ['le scarpe','los zapatos','scarpe comode'],
+    ['gli stivali','las botas','stivali alti'],
+    ['i tronchetti','los botines','tronchetti marroni'],
+    ['le scarpe da ginnastica','las zapatillas de deporte','scarpe sportive'],
+    ['i sandali','las sandalias','sandali estivi'],
+    ['le pantofole','las zapatillas de casa','pantofole comode'],
+    ['i calzini','los calcetines','calzini colorati'],
+    ['le calze / i collant','las medias/los pantis','collant neri'],
+    ['il cappello','el sombrero/la gorra','un cappello di paglia'],
+    ['il berretto','el gorro','un berretto di lana'],
+    ['la sciarpa','la bufanda','una sciarpa di cashmere'],
+    ['i guanti','los guantes','guanti invernali'],
+    ['la cintura','el cinturón','una cintura di pelle'],
+    ['la borsa','el bolso','una borsa grande'],
+    ['lo zaino','la mochila','uno zaino comodo'],
+    ['il portafoglio','la cartera/el monedero','un portafoglio di pelle'],
+    ['gli occhiali da sole','las gafas de sol','occhiali firmati'],
+    ['la collana','el collar','una collana d\'oro'],
+    ['gli orecchini','los pendientes','orecchini d\'argento'],
+    ['il braccialetto','la pulsera','un braccialetto colorato'],
+    ['l\'anello','el anillo','un anello d\'oro'],
+  ]))+
+  card(st('Colori — concordanza')+mcg([
+    ['rosso/a','rojo/a','una giacca rossa'],['blu (inv.)','azul','scarpe blu'],
+    ['verde','verde','una gonna verde'],['giallo/a','amarillo/a','maglietta gialla'],
+    ['arancione (inv.)','naranja','maglione arancione'],['viola (inv.)','violeta/morado','vestito viola'],
+    ['rosa (inv.)','rosa','pantaloni rosa'],['bianco/a','blanco/a','camicia bianca'],
+    ['nero/a','negro/a','scarpe nere'],['grigio/a','gris','cappotto grigio'],
+    ['marrone (inv.)','marrón','scarpe marroni'],['beige (inv.)','beige','gonna beige'],
+    ['azzurro/a','azul celeste','cielo azzurro'],['bordeaux (inv.)','burdeos','borsa bordeaux'],
+    ['turchese (inv.)','turquesa','anello turchese'],['fucsia (inv.)','fucsia','top fucsia'],
+  ])+rule(`<strong>Colori invariabili</strong> (no cambian con genere/numero): blu, rosa, viola, arancione, beige, marrone, bordeaux, fucsia, turchese<br><strong>Sfumature:</strong> rosso scuro (rojo oscuro), verde chiaro (verde claro), blu navy (azul marino)`))+
+  card(st('Quiz abbigliamento')+'<div id="qabbigl"></div>');
+inlineQ([
+  {q:'"Los vaqueros" in italiano:',a:'i jeans',o:['i jeans','i pantaloni','gli shorts','la gonna']},
+  {q:'"La bufanda" in italiano:',a:'la sciarpa',o:['la sciarpa','il cappello','i guanti','la cintura']},
+  {q:'"El abrigo" in italiano:',a:'il cappotto',o:['il cappotto','la giacca','il maglione','la felpa']},
+  {q:'"Las botas" in italiano:',a:'gli stivali',o:['gli stivali','i sandali','le scarpe','i tronchetti']},
+  {q:'Colore invariabile:',a:'blu',o:['blu','rosso','bianco','nero']},
+  {q:'"La mochila" in italiano:',a:'lo zaino',o:['lo zaino','la borsa','il cappello','il portafoglio']},
+  {q:'"La sudadera" in italiano:',a:'la felpa',o:['la felpa','la giacca','il maglione','la camicia']},
+  {q:'"El botín" in italiano:',a:'il tronchetto',o:['il tronchetto','lo stivale','il sandalo','la scarpa']},
+  {q:'"Los pendientes" in italiano:',a:'gli orecchini',o:['gli orecchini','la collana','il braccialetto','l\'anello']},
+  {q:'"Azul celeste" in italiano:',a:'azzurro',o:['azzurro','blu','celeste','turchese']},
+],'qabbigl');
+
+// ═══════════════════════════════════════════════
+// s17 FAMIGLIA
+// ═══════════════════════════════════════════════
+$('s17').innerHTML=card(st('La famiglia allargata')+mcg([
+  ['il padre / il papà','el padre/papá','Mio padre si chiama Marco.'],
+  ['la madre / la mamma','la madre/mamá','Mia madre lavora in ufficio.'],
+  ['il marito','el marido','Suo marito è architetto.'],
+  ['la moglie','la mujer (esposa)','Sua moglie è insegnante.'],
+  ['il figlio / la figlia','el hijo / la hija','Ho una figlia di 15 anni.'],
+  ['il fratello','el hermano','Ho un fratello maggiore.'],
+  ['la sorella','la hermana','Mia sorella abita a Milano.'],
+  ['il nonno / la nonna','el abuelo/la abuela','I nonni vivono in campagna.'],
+  ['lo zio / la zia','el tío/la tía','Mio zio è molto simpatico.'],
+  ['il cugino / la cugina','el primo/la prima','Ho molti cugini.'],
+  ['il nipote','el sobrino/nieto','Ho due nipoti.'],
+  ['la nipote','la sobrina/nieta','—'],
+  ['il suocero / la suocera','el suegro/la suegra','—'],
+  ['il genero / la nuora','el yerno/la nuera','—'],
+  ['il cognato / la cognata','el cuñado/la cuñada','—'],
+  ['il fidanzato/a','el novio/la novia','Il mio fidanzato è spagnolo.'],
+  ['il compagno/la compagna','el compañero/la compañera (pareja)','—'],
+  ['il padrino / la madrina','el padrino/la madrina','—'],
+  ['il figlioccio/a','el ahijado/la ahijada','—'],
+  ['il gemello/a','el gemelo/la gemela','Hanno due gemelli.'],
+  ['figlio unico','hijo único','È figlio unico.'],
+  ['fratello maggiore/minore','hermano mayor/menor','—'],
+]));
+
+// ═══════════════════════════════════════════════
+// s18 PROFESSIONI
+// ═══════════════════════════════════════════════
+$('s18').innerHTML=
+  card(st('Come si esprime la professione')+
+    rule(`<strong>Essere + professione</strong> (senza articolo!): <em>Sono insegnante. È medico.</em><br><strong>Fare + articolo + professione:</strong> <em>Faccio l'insegnante. Fa il medico.</em><br><strong>Lavorare come:</strong> <em>Lavoro come designer. Lavora come traduttrice.</em><br><strong>Lavorare in:</strong> <em>Lavoro in banca. Lavora in ospedale.</em><br><strong>Lavorare per:</strong> <em>Lavoro per una startup. Lavora per conto proprio.</em>`))+
+  card(st('Professioni — lista completa')+mcg([
+    ['il/la medico','el/la médico','Sono medico specialista.'],
+    ["l'infermiere/a",'el/la enfermero/a','Lavora in ospedale.'],
+    ["l'avvocato/a",'el/la abogado/a','È avvocata penalista.'],
+    ["l'ingegnere",'el/la ingeniero/a','Lavora come ingegnere informatico.'],
+    ['il/la designer','el/la diseñador/a','Lavoro come designer UX.'],
+    ['il/la giornalista','el/la periodista','Scrive per un giornale.'],
+    ['il/la cuoco/a / lo chef','el/la cocinero/a / el chef','Fa il cuoco in un ristorante stellato.'],
+    ['il/la cameriere/a','el/la camarero/a','Lavora come cameriera.'],
+    ["l'architetto/a",'el/la arquitecto/a','È architetta freelance.'],
+    ['il/la programmatore/trice','el/la programador/a','Fa il programmatore.'],
+    ["l'impiegato/a",'el/la empleado/a','Lavora in banca come impiegata.'],
+    ['il/la direttore/trice','el/la director/a','È direttrice marketing.'],
+    ['il/la traduttore/trice','el/la traductor/a','Traduce dall\'italiano allo spagnolo.'],
+    ['il/la commercialista','el/la asesor/a fiscal','È commercialista.'],
+    ['il/la psicologo/a','el/la psicólogo/a','Lavora come psicologa.'],
+    ['il/la fisioterapista','el/la fisioterapeuta','—'],
+    ['il/la veterinario/a','el/la veterinario/a','—'],
+    ['il/la farmacista','el/la farmacéutico/a','—'],
+    ['il/la dentista','el/la dentista','—'],
+    ['il/la professore/ssa','el/la profesor/a','Insegna matematica.'],
+    ['il/la ricercatore/trice','el/la investigador/a','—'],
+    ['il/la poliziotto/a','el/la policía','—'],
+    ['il/la pompiere / vigile del fuoco','el/la bombero/a','—'],
+    ['il/la commesso/a','el/la dependiente/a','Lavora in un negozio.'],
+    ['il/la parrucchiere/a','el/la peluquero/a','—'],
+    ['il/la pensionato/a','el/la jubilado/a','Mio nonno è pensionato.'],
+    ['lo studente/la studentessa','el/la estudiante','Sono studentessa d\'italiano.'],
+    ['il/la libero professionista','el/la autónomo/a','Lavoro come libero professionista.'],
+  ]));
+
+// ═══════════════════════════════════════════════
+// s19 QUIZ PRESENTE
+// ═══════════════════════════════════════════════
+buildQ([
+  {q:'Io ___ (essere) di Barcellona.',a:'sono',o:['sono','è','siamo','sei']},
+  {q:'Lei ___ (parlare) italiano molto bene.',a:'parla',o:['parlo','parla','parlate','parliamo']},
+  {q:'Noi ___ (andare) al bar ogni mattina.',a:'andiamo',o:['vanno','vado','andate','andiamo']},
+  {q:'Tu ___ (avere) fame?',a:'hai',o:['ho','ha','hai','avete']},
+  {q:'Loro ___ (lavorare) troppo.',a:'lavorano',o:['lavoro','lavori','lavorate','lavorano']},
+  {q:'Io non ___ (capire) niente!',a:'capisco',o:['capisce','capisco','capisci','capiamo']},
+  {q:'Lui ___ (fare) sport ogni giorno.',a:'fa',o:['faccio','fa','fate','fanno']},
+  {q:'Voi ___ (volere) venire con noi?',a:'volete',o:['voglio','vuole','volete','vogliono']},
+  {q:'Io ___ (studiare) italiano all\'EOI.',a:'studio',o:['studi','studia','studio','studiamo']},
+  {q:'Dove ___ (abitare) tu adesso?',a:'abiti',o:['abito','abitate','abitano','abiti']},
+  {q:'Noi ___ (potere) uscire stasera?',a:'possiamo',o:['posso','può','possiamo','potete']},
+  {q:'Lei ___ (chiamarsi) Maria Rossi.',a:'si chiama',o:['mi chiamo','si chiama','ti chiami','ci chiamiamo']},
+  {q:'Voi ___ (dovere) studiare di più.',a:'dovete',o:['devo','deve','dobbiamo','dovete']},
+  {q:'Io ___ (uscire) alle otto di mattina.',a:'esco',o:['esco','esci','esce','usciamo']},
+  {q:'Lui ___ (preferire) il tè al caffè.',a:'preferisce',o:['preferisco','preferisce','preferiamo','preferite']},
+  {q:'Cosa ___ (stare facendo) adesso?',a:'stai facendo',o:['stai facendo','fai','stai fare','hai fatto']},
+  {q:'Io ___ (alzarsi) sempre alle 7.',a:'mi alzo',o:['mi alzo','ti alzi','si alza','mi alzare']},
+  {q:'"Cercare" — voi form:',a:'cercate',o:['cercate','cercano','cerchiate','cercare']},
+  {q:'"Pagare" — tu form:',a:'paghi',o:['paghi','pagi','paghe','pagii']},
+  {q:'"Tenere" — io form:',a:'tengo',o:['tengo','tenio','teno','tiene']},
+],'s19','pr');
+
+// ═══════════════════════════════════════════════
+// s20 QUIZ PASSATO
+// ═══════════════════════════════════════════════
+buildQ([
+  {q:'Ieri io ___ (mangiare) la pizza con gli amici.',a:'ho mangiato',o:['ho mangiato','sono mangiata','mangiavo','ho mangito']},
+  {q:'Lei ___ (andare) a Roma la settimana scorsa.',a:'è andata',o:['ha andato','è andata','andava','è andato']},
+  {q:'Noi ___ (lavorare) tutto il fine settimana.',a:'abbiamo lavorato',o:['abbiamo lavorato','siamo lavorati','lavoravamo','avevamo lavorato']},
+  {q:'Tu ___ (vedere) quel film?',a:'hai visto',o:['hai veduto','hai visto','vedevi','sei visto']},
+  {q:'Io ___ (essere) in ritardo stamattina.',a:'sono stato/a',o:['ho stato','sono stato/a','ero','fui']},
+  {q:'Loro ___ (venire) a casa mia ieri sera.',a:'sono venuti',o:['hanno venuto','sono venuti','venivano','vengono']},
+  {q:'Lui ___ (scrivere) una mail importante.',a:'ha scritto',o:['ha scritto','ha scrivo','scriveva','è scritto']},
+  {q:'Io ___ (fare) la spesa al mercato.',a:'ho fatto',o:['ho fatto','ho fato','facevo','sono fatto']},
+  {q:'Tu ___ (arrivare) molto in ritardo!',a:'sei arrivato/a',o:['hai arrivato','sei arrivato/a','arrivavi','arrivi']},
+  {q:'Noi ___ (finire) il corso a giugno.',a:'abbiamo finito',o:['abbiamo finito','siamo finiti','finivamo','finimmo']},
+  {q:'Lei ___ (uscire) presto stamattina.',a:'è uscita',o:['ha uscito','è uscita','usciva','esce']},
+  {q:'Voi ___ (andare) al cinema ieri sera?',a:'siete andati',o:['avete andato','siete andati','andavate','andate']},
+  {q:'Io mi ___ (alzarsi) tardissimo ieri.',a:'sono alzato/a',o:['mi sono alzato/a','ho alzato','mi alzavo','mi alzai']},
+  {q:'Loro ___ (tornare) dall\'Italia.',a:'sono tornati',o:['hanno tornato','sono tornati','tornavano','tornano']},
+  {q:'Ausiliare del passato di "rimanere":',a:'essere',o:['essere','avere','stare','fare']},
+],'s20','pa');
+
+// ═══════════════════════════════════════════════
+// s21 QUIZ IMPERFETTO
+// ═══════════════════════════════════════════════
+buildQ([
+  {q:'Quando ___ (essere) piccola abitavo a Madrid.',a:'ero',o:['ero','sono stata','fui','era']},
+  {q:'Da bambina lei ___ (studiare) ogni pomeriggio.',a:'studiava',o:['studiò','ha studiato','studiava','studierà']},
+  {q:'Noi ___ (andare) al mare ogni estate.',a:'andavamo',o:['andavamo','siamo andati','andammo','andiamo']},
+  {q:"Non ___ (capire) niente all'inizio del corso.",a:'capivo',o:['capisco','ho capito','capii','capivo']},
+  {q:'Loro ___ (parlare) sempre italiano a casa.',a:'parlavano',o:['parlano','hanno parlato','parlavano','parleranno']},
+  {q:'Tu ___ (volere) imparare le lingue già da piccola?',a:'volevi',o:['volevi','hai voluto','vuoi','volesti']},
+  {q:'Quando ___ (fare) freddo, rimanevo a casa.',a:'faceva',o:['ha fatto','faceva','fa','fece']},
+  {q:'Lui ___ (lavorare) molto quando era giovane.',a:'lavorava',o:['lavorò','ha lavorato','lavorava','lavorerà']},
+  {q:'Imperfetto di "essere" per "noi":',a:'eravamo',o:['eravamo','siamo stati','fummo','eravate']},
+  {q:'Imperfetto di "avere" per "io":',a:'avevo',o:['avevo','ho avuto','ebbi','aveva']},
+  {q:'Imperfetto di "fare" per "loro":',a:'facevano',o:['facevano','fecero','hanno fatto','fanno']},
+  {q:'"Stavamo guardando" = eravamo...',a:'in quel momento',o:['in quel momento','sempre','ieri','domani']},
+  {q:'Uso dell\'imperfetto: azione abitual nel passato. Esempio corretto:',a:'Da piccola guardavo sempre la TV.',o:['Da piccola guardavo sempre la TV.','Ieri ho guardato la TV.','Ora guardo la TV.','Guarderò la TV.']},
+  {q:'Imperfetto di "stare" per "tu":',a:'stavi',o:['stavi','stesti','sei stato','stai']},
+],'s21','im');
+
+// ═══════════════════════════════════════════════
+// s22 FLASHCARD — categorie
+// ═══════════════════════════════════════════════
+const flashCats={
+  'Espressioni utili':[
+    ['Non ho capito.','No he entendido.'],
+    ['Puoi ripetere più lentamente?','¿Puedes repetir más despacio?'],
+    ['Come si dice... in italiano?','¿Cómo se dice... en italiano?'],
+    ['Che cosa significa...?','¿Qué significa...?'],
+    ['Ho bisogno di aiuto.','Necesito ayuda.'],
+    ['Dipende.','Depende.'],
+    ['Forse.','Quizás/Tal vez.'],
+    ['Magari!','¡Ojalá! / ¡Sería genial!'],
+    ['Figurati!','¡No hay de qué! / ¡No te preocupes!'],
+    ['Meno male!','¡Menos mal!'],
+    ['Che peccato!','¡Qué lástima!'],
+    ['Dai!','¡Vamos! / ¡Venga!'],
+    ['Ma dai!','¡No me digas! / ¡Venga ya!'],
+    ['Comunque...','De todas formas... / En cualquier caso...'],
+    ['Infatti.','En efecto. / Exactamente.'],
+    ['Mica male!','¡Nada mal!'],
+    ['Non vedo l\'ora!','¡No puedo esperar! / ¡Tengo muchas ganas!'],
+    ['Ci vuole tempo.','Hace falta tiempo. / Se necesita tiempo.'],
+    ['Fa lo stesso.','Da igual. / Es lo mismo.'],
+    ['Ti va di...?','¿Te apetece...?'],
+  ],
+  'Connettivi & discorso':[
+    ['però','pero/sin embargo'],
+    ['quindi','entonces/por lo tanto'],
+    ['anche','también'],
+    ['neanche / nemmeno','tampoco'],
+    ['invece','en cambio/sino'],
+    ['anzi','más bien/es más'],
+    ['allora','entonces/pues'],
+    ['comunque','de todas formas'],
+    ['purtroppo','desgraciadamente'],
+    ['per fortuna','por suerte'],
+    ['secondo me','según yo/en mi opinión'],
+    ['cioè','o sea/es decir'],
+    ['insomma','en resumen/bueno'],
+    ['per esempio','por ejemplo'],
+    ['soprattutto','sobre todo'],
+    ['almeno','al menos/por lo menos'],
+    ['circa','aproximadamente'],
+    ['quasi','casi'],
+    ['già','ya'],
+    ['ancora','todavía/aún/otra vez'],
+  ],
+  'Verbi utili':[
+    ['avere voglia di + inf.','tener ganas de + inf.'],
+    ['stare + gerundio','estar + gerundio (ahora mismo)'],
+    ['riuscire a + inf.','conseguir/lograr + inf.'],
+    ['cercare di + inf.','intentar + inf.'],
+    ['smettere di + inf.','dejar de + inf.'],
+    ['cominciare a + inf.','empezar a + inf.'],
+    ['continuare a + inf.','seguir/continuar + inf.'],
+    ['provare a + inf.','intentar/probar + inf.'],
+    ['sembra che...','parece que...'],
+    ['mi sembra che...','me parece que...'],
+    ['penso che...','creo que...'],
+    ['spero che...','espero que...'],
+    ['non so se...','no sé si...'],
+    ['preferisco + inf.','prefiero + inf.'],
+    ['ho paura di + inf.','tengo miedo de + inf.'],
+    ['sono contento/a di + inf.','estoy contento/a de + inf.'],
+    ['è difficile + inf.','es difícil + inf.'],
+    ['è importante + inf.','es importante + inf.'],
+    ['è possibile + inf.','es posible + inf.'],
+    ['vale la pena + inf.','vale la pena + inf.'],
+  ],
+  'Vita quotidiana':[
+    ['fare la spesa','hacer la compra'],
+    ['fare la doccia','ducharse'],
+    ['fare il bucato','hacer la colada'],
+    ['fare le pulizie','hacer la limpieza'],
+    ['fare una passeggiata','dar un paseo'],
+    ['fare una pausa','hacer una pausa'],
+    ['prendere un appuntamento','pedir/hacer una cita'],
+    ['essere in ritardo','llegar tarde/estar atrasado'],
+    ['essere in anticipo','llegar pronto/estar adelantado'],
+    ['andare in vacanza','irse de vacaciones'],
+    ['stare attento/a','tener cuidado/prestar atención'],
+    ['avere mal di testa','tener dolor de cabeza'],
+    ['sentirsi meglio/peggio','sentirse mejor/peor'],
+    ['uscire con gli amici','salir con los amigos'],
+    ['cucinare qualcosa di buono','cocinar algo bueno'],
+    ['guardare una serie','ver una serie'],
+    ['ascoltare musica','escuchar música'],
+    ['leggere le notizie','leer las noticias'],
+    ['rispondere a un messaggio','responder a un mensaje'],
+    ['prenotare un tavolo','reservar una mesa'],
+  ],
+  'Viaggi & città':[
+    ['il volo','el vuelo'],
+    ['il binario','el andén/la vía'],
+    ['la coincidenza','el transbordo/la correspondencia'],
+    ['il ritardo','el retraso'],
+    ['la prenotazione','la reserva'],
+    ['il biglietto di andata e ritorno','el billete de ida y vuelta'],
+    ['il bagaglio a mano','el equipaje de mano'],
+    ['fare il check-in','hacer el check-in'],
+    ['il centro storico','el casco antiguo/el centro histórico'],
+    ['il monumento','el monumento'],
+    ['la guida turistica','la guía turística'],
+    ['girare per la città','recorrer la ciudad'],
+    ['chiedere informazioni','pedir información'],
+    ['è a due passi','está a dos pasos/muy cerca'],
+    ['girare a destra/sinistra','girar a la derecha/izquierda'],
+    ['andare sempre dritto','seguir recto/todo recto'],
+    ['attraversare la piazza','cruzar la plaza'],
+    ['cambiare linea','cambiar de línea'],
+    ['scendere alla prossima fermata','bajarse en la próxima parada'],
+    ['quanto ci vuole?','¿cuánto tiempo se tarda?'],
+  ],
+  'Cibo & ristorante':[
+    ['ordinare','pedir (en un restaurante)'],
+    ['il menù del giorno','el menú del día'],
+    ['il primo piatto','el primer plato'],
+    ['il secondo piatto','el segundo plato'],
+    ['il contorno','la guarnición/el acompañamiento'],
+    ['il dolce','el postre'],
+    ['l\'antipasto','el entrante/el aperitivo'],
+    ['al sangue / ben cotto','poco hecho / muy hecho'],
+    ['il conto, per favore','la cuenta, por favor'],
+    ['è compreso il coperto?','¿está incluido el cubierto?'],
+    ['sono celiaco/a','soy celíaco/a'],
+    ['sono vegetariano/a','soy vegetariano/a'],
+    ['sono allergico/a a...','soy alérgico/a a...'],
+    ['senza glutine','sin gluten'],
+    ['mi porta...?','¿me trae...?'],
+    ['il vino della casa','el vino de la casa'],
+    ['un\'acqua frizzante/naturale','un agua con gas/sin gas'],
+    ['il caffè macchiato','café con un poco de leche'],
+    ['il caffè americano','café americano (largo)'],
+    ['buon appetito!','¡buen provecho!'],
+  ],
 };
 
-function analizar() {
-  const idx = parseInt(document.getElementById('oracionSelect').value);
-  const o = oraciones[idx];
-  const result = document.getElementById('analysisResult');
-  const display = document.getElementById('oracionDisplay');
-  const funcs = document.getElementById('funcionList');
-  const leyenda = document.getElementById('leyenda');
+let currentCat=Object.keys(flashCats)[0];
+let fi=0,ff=false;
 
-  result.classList.remove('show');
-  setTimeout(() => {
-    display.innerHTML = o.texto.map(t =>
-      `<span class="chunk ${t.clase}" title="${t.fn}">${t.word}</span>`
-    ).join(' ');
-
-    const seen = new Set();
-    leyenda.innerHTML = o.texto.filter(t => {
-      if (seen.has(t.clase)) return false; seen.add(t.clase); return true;
-    }).map(t => {
-      const c = colorMap[t.clase];
-      return `<span class="leyenda-item" style="background:${c.bg};color:${c.text}"><span class="dot" style="background:${c.dot}"></span>${c.label}</span>`;
-    }).join('');
-
-    funcs.innerHTML = o.texto.map(t => {
-      const c = colorMap[t.clase];
-      return `<div class="funcion-row">
-        <span class="funcion-label" style="color:${c.text}">${t.fn}</span>
-        <span class="funcion-text"><em style="color:${c.text}">${t.word}</em> — ${t.det}</span>
-      </div>`;
-    }).join('');
-
-    result.classList.add('show');
-  }, 50);
+function renderFlashCats(){
+  const cats=Object.keys(flashCats);
+  $('flash-cat-bar').innerHTML=cats.map(c=>`<button class="flash-cat${c===currentCat?' on':''}" onclick="currentCat='${c}';fi=0;ff=false;renderFlash()">${c}</button>`).join('');
 }
 
-// QUIZ
-let questions = [
-  {q:'¿Qué función sintáctica tiene la parte subrayada?', ctx:'"El profesor <u>explicó la lección</u> a los alumnos."', opts:['Sujeto','Complemento Directo','Complemento Indirecto','Atributo'], ans:1, exp:'"la lección" responde a ¿qué explicó? y se sustituye por "la" → es CD.'},
-  {q:'¿A qué categoría gramatical pertenece "rápidamente"?', ctx:'Corrió rápidamente por el pasillo.', opts:['Adjetivo','Sustantivo','Adverbio','Verbo'], ans:2, exp:'"rápidamente" modifica al verbo "corrió", no varía → es adverbio de modo.'},
-  {q:'¿Qué tipo de oración subordinada es la subrayada?', ctx:'"El libro <u>que me prestaste</u> era muy interesante."', opts:['Sustantiva','Adverbial de tiempo','Adjetiva o de relativo','Adverbial causal'], ans:2, exp:'Introduce el pronombre relativo "que" y modifica al sustantivo "libro" (antecedente) → subordinada adjetiva.'},
-  {q:'¿Cuál de estas es una perífrasis verbal?', ctx:'', opts:['Quiero comer pizza','Voy a estudiar mañana','El niño come deprisa','Llegó y se sentó'], ans:1, exp:'"Voy a estudiar" = auxiliar + nexo + infinitivo. Forman una unidad de significado (intención futura). Las demás son verbos independientes.'},
-  {q:'¿Qué función tiene "a su madre" en esta oración?', ctx:'"Envió flores <u>a su madre</u> por su cumpleaños."', opts:['Complemento Directo','Complemento Circunstancial','Complemento de Régimen','Complemento Indirecto'], ans:3, exp:'"a su madre" responde a ¿a quién? y se sustituye por "le" → Complemento Indirecto.'},
-  {q:'¿Cuál es el sujeto de esta oración?', ctx:'"Ayer llegaron tarde los alumnos de 4ºB."', opts:['Ayer','llegaron tarde','los alumnos de 4ºB','de 4ºB'], ans:2, exp:'El verbo es "llegaron". ¿Quiénes llegaron? "Los alumnos de 4ºB". Concuerda: "llegaron" → plural ✓'},
-  {q:'¿Qué figura retórica es esta?', ctx:'"Sus ojos eran dos luceros brillantes."', opts:['Hipérbole','Anáfora','Metáfora','Símil'], ans:2, exp:'Se identifica directamente "ojos" con "luceros" sin usar "como" → metáfora.'},
-  {q:'¿Qué tipo de subordinada adverbial es esta?', ctx:'"No saldrás <u>a menos que termines los deberes</u>."', opts:['Causal','Concesiva','Condicional','Final'], ans:2, exp:'"a menos que" es una conjunción condicional. Expresa la condición necesaria para que ocurra algo → adverbial condicional.'},
-  {q:'¿Qué función tiene "cansada" en esta oración?', ctx:'"María llegó <u>cansada</u> del trabajo."', opts:['Atributo','Complemento Predicativo del sujeto','Complemento Directo','Adverbio'], ans:1, exp:'"llegó" no es copulativo, pero "cansada" describe al sujeto (María) y concuerda con él → Complemento Predicativo del sujeto.'},
-  {q:'¿Cuál de estas palabras tiene un prefijo?', ctx:'', opts:['Panadero','Deshacer','Corredor','Amable'], ans:1, exp:'"Deshacer" = prefijo "des-" + lexema "hac-" + sufijo "-er". El prefijo "des-" indica acción contraria.'},
-];
-
-let current = 0, score = 0, totalScore = 0, answered = false;
-
-function initQuiz() {
-  current = 0; score = 0; answered = false;
-  document.getElementById('quizCard').style.display = 'block';
-  document.getElementById('resultBox').classList.remove('show');
-  renderQuestion();
+function renderFlash(){
+  renderFlashCats();
+  const words=flashCats[currentCat];
+  const c=words[fi];
+  const total=words.length;
+  $('flash-card-zone').innerHTML=`
+    <div style="font-size:12px;color:var(--mut);margin-bottom:8px;text-align:right">${fi+1}/${total}</div>
+    <div class="flip-wrap${ff?' flipped':''}" onclick="ff=!ff;renderFlash()">
+      <div class="flip-inner">
+        <div class="flip-f">
+          <div style="font-size:19px;font-weight:500;color:var(--txt)">${c[0]}</div>
+          <div style="font-size:12px;color:var(--mut);margin-top:8px">Tocca per la traduzione</div>
+        </div>
+        <div class="flip-b">
+          <div style="font-size:17px;font-weight:500;color:var(--acc)">${c[1]}</div>
+        </div>
+      </div>
+    </div>
+    <div class="flash-nav">
+      <button class="btn" onclick="fi=(fi-1+flashCats[currentCat].length)%flashCats[currentCat].length;ff=false;renderFlash();event.stopPropagation()">← Prec.</button>
+      <button class="btn" onclick="fi=(fi+1)%flashCats[currentCat].length;ff=false;renderFlash();event.stopPropagation()">Succ. →</button>
+      <button class="btn" onclick="fi=Math.floor(Math.random()*flashCats[currentCat].length);ff=false;renderFlash();event.stopPropagation()">Casuale</button>
+    </div>`;
 }
 
-function renderQuestion() {
-  const q = questions[current];
-  answered = false;
-
-  // progress
-  const prog = document.getElementById('quizProgress');
-  prog.innerHTML = questions.map((_, i) =>
-    `<div class="quiz-dot ${i < current ? 'done' : i === current ? 'active' : ''}"></div>`
-  ).join('');
-
-  document.getElementById('quizQ').textContent = q.q;
-  document.getElementById('quizCtx').textContent = q.ctx;
-  document.getElementById('quizCtx').style.display = q.ctx ? 'block' : 'none';
-  document.getElementById('quizFeedback').className = 'feedback';
-  document.getElementById('quizFeedback').textContent = '';
-  document.getElementById('btnNext').classList.remove('show');
-  document.getElementById('quizCounter').textContent = `Pregunta ${current+1} de ${questions.length}`;
-
-  const opts = document.getElementById('quizOptions');
-  opts.innerHTML = q.opts.map((o, i) =>
-    `<button class="option" onclick="answer(${i})">${o}</button>`
-  ).join('');
-}
-
-function answer(i) {
-  if (answered) return;
-  answered = true;
-  const q = questions[current];
-  const btns = document.querySelectorAll('.option');
-  btns.forEach((b, idx) => {
-    b.classList.add(idx === q.ans ? 'correct' : idx === i ? 'wrong' : 'disabled');
-  });
-
-  const fb = document.getElementById('quizFeedback');
-  if (i === q.ans) {
-    score++;
-    totalScore += 10;
-    document.getElementById('scoreBadge').childNodes[0].textContent = totalScore;
-    fb.className = 'feedback ok show';
-    fb.textContent = '✓ ¡Correcto! ' + q.exp;
-  } else {
-    fb.className = 'feedback ko show';
-    fb.textContent = '✗ Incorrecto. ' + q.exp;
-  }
-  document.getElementById('btnNext').classList.add('show');
-  document.getElementById('btnNext').textContent = current < questions.length - 1 ? 'Siguiente →' : 'Ver resultado →';
-}
-
-function nextQuestion() {
-  current++;
-  if (current >= questions.length) showResult();
-  else renderQuestion();
-}
-
-function showResult() {
-  document.getElementById('quizCard').style.display = 'none';
-  const rb = document.getElementById('resultBox');
-  rb.classList.add('show');
-  document.getElementById('resultNum').textContent = score + '/' + questions.length;
-  const msgs = [
-    [0,3,'Sigue practicando. Repasa las secciones y vuelve a intentarlo. ¡Tú puedes!'],
-    [4,6,'Vas por buen camino. Repasa los temas en los que fallaste y lo conseguirás.'],
-    [7,8,'¡Muy bien! Tienes los conceptos claros. Repasa los detalles y estarás listo.'],
-    [9,10,'¡Sobresaliente! Dominas la gramática de 4º ESO. ¡Enhorabuena!']
-  ];
-  const m = msgs.find(([a,b]) => score >= a && score <= b);
-  document.getElementById('resultMsg').textContent = m[2];
-}
-
-function resetQuiz() {
-  questions = questions.sort(() => Math.random() - 0.5);
-  initQuiz();
-}
-
-initQuiz();
+$('s22').innerHTML=`
+  <div class="card">
+    <div class="stitle">Categoria</div>
+    <div id="flash-cat-bar" class="flash-cats"></div>
+    <div id="flash-card-zone"></div>
+  </div>`;
+renderFlash();
 </script>
 </body>
 </html>
