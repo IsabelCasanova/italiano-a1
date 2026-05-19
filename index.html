@@ -82,7 +82,8 @@ const esc=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/'/g
 
 const TABS=[
   'Saluti','Essere','Avere','Stare','Verbi -are',
-  'Verbi -ere/-ire','Irr. & Riflessivi','Coniugazione',
+  'Verbi -ere/-ire','Irr. & Riflessivi',
+  'Conj. Presente','Conj. Passato','Conj. Imperfetto',
   "C'è/Ci sono",'Articoli','Genere & Plurale',
   'Aggettivi','Pron. & Avverbi','Preposizioni',
   'Numeri & Ora','Luoghi','Abbigliamento',
@@ -114,16 +115,17 @@ function cg(o){
 function tbl(head,rows){return`<div class="ovr"><table><thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;}
 function mcg(items,cls='grid3'){return`<div class="${cls}">${items.map(([it,es,ex])=>`<div class="mc"><div class="mc-it">${it}</div><div class="mc-es">${es}</div>${ex?`<div class="mc-ex">${ex}</div>`:''}</div>`).join('')}</div>`;}
 
-function buildQ(data,secId,pfx){
+function buildQ(data,targetId,pfx){
   let idx=0,sc=0;
   function render(){
-    const w=$(secId);
+    const w=$(targetId);
+    if(!w)return;
     if(idx>=data.length){
       w.innerHTML=`<div class="done"><div class="done-n">${sc}/${data.length}</div><div class="done-l">Completato! Bravo/a!</div><button class="btn" style="display:block;margin:0 auto" id="${pfx}r">Ripeti</button></div>`;
       $(pfx+'r').onclick=()=>{idx=0;sc=0;render();};return;
     }
     const item=data[idx],opts=sf(item.o);
-    w.innerHTML=`<div class="srow"><span>Domanda ${idx+1}/${data.length}</span><span>${sc} punti</span></div><div class="prog"><div class="prog-f" style="width:${Math.round(idx/data.length*100)}%"></div></div><div class="card"><div class="quiz-q">${item.q}</div><div class="opts">${opts.map(o=>`<button class="opt" data-v="${esc(o)}">${o}</button>`).join('')}</div><div class="fb" id="${pfx}fb"></div><button class="btn" id="${pfx}nx" style="display:none;margin:0 auto">Avanti →</button></div>`;
+    w.innerHTML=`<div class="srow"><span>Domanda ${idx+1}/${data.length}</span><span>${sc} punti</span></div><div class="prog"><div class="prog-f" style="width:${Math.round(idx/data.length*100)}%"></div></div><div class="quiz-q">${item.q}</div><div class="opts">${opts.map(o=>`<button class="opt" data-v="${esc(o)}">${o}</button>`).join('')}</div><div class="fb" id="${pfx}fb"></div><button class="btn" id="${pfx}nx" style="display:none;margin:0 auto">Avanti →</button>`;
     w.querySelectorAll('.opt').forEach(btn=>{
       btn.onclick=()=>{
         if(w.querySelector('.ok,.no'))return;
@@ -470,9 +472,174 @@ function buildConj(){
 buildConj();
 
 // ═══════════════════════════════════════════════
+// s8 CONJ. PASSATO PROSSIMO
+// ═══════════════════════════════════════════════
+const ppAux = {
+  avere: ['essere','fare','avere','stare','andare','venire','partire','tornare','arrivare','uscire','nascere','morire','rimanere','cadere','diventare','sembrare','restare','entrare','salire','scendere','piacere'],
+};
+// participi irregolari
+const ppIrr = {
+  essere:'stato/a',avere:'avuto',fare:'fatto',andare:'andato/a',venire:'venuto/a',
+  vedere:'visto',scrivere:'scritto',leggere:'letto',mettere:'messo',prendere:'preso',
+  chiedere:'chiesto',rispondere:'risposto',aprire:'aperto',rimanere:'rimasto/a',
+  uscire:'uscito/a',tornare:'tornato/a',nascere:'nato/a',morire:'morto/a',
+  dire:'detto',bere:'bevuto',sapere:'saputo',scegliere:'scelto',
+  correre:'corso',perdere:'perso',vincere:'vinto',spendere:'speso',
+  chiudere:'chiuso',decidere:'deciso',sorridere:'sorriso',
+};
+function ppParticiple(verb){
+  if(ppIrr[verb]) return ppIrr[verb];
+  if(verb.endsWith('are')) return verb.slice(0,-3)+'ato';
+  if(verb.endsWith('ere')) return verb.slice(0,-3)+'uto';
+  if(verb.endsWith('ire')) return verb.slice(0,-3)+'ito';
+  return verb+'(ato/uto/ito)';
+}
+function ppAuxFor(verb){
+  const esserVerbs=['essere','andare','venire','partire','tornare','arrivare','uscire',
+    'nascere','morire','rimanere','cadere','diventare','sembrare','restare',
+    'entrare','salire','scendere','stare','piacere','succedere',
+    'alzarsi','svegliarsi','lavarsi','vestirsi','chiamarsi','sentirsi'];
+  return esserVerbs.includes(verb) ? 'essere' : 'avere';
+}
+function ppGrid(verb){
+  const aux = ppAuxFor(verb);
+  const part = ppParticiple(verb);
+  const isEss = aux === 'essere';
+  const avH = {io:'ho',tu:'hai',lui:'ha',noi:'abbiamo',voi:'avete',loro:'hanno'};
+  const essH = {io:'sono',tu:'sei',lui:'è',noi:'siamo',voi:'siete',loro:'sono'};
+  const h = isEss ? essH : avH;
+  // agreement suffixes for essere verbs
+  const suf = isEss ? {io:'(o/a)',tu:'(o/a)',lui:'(o/a)',noi:'(i/e)',voi:'(i/e)',loro:'(i/e)'} : {io:'',tu:'',lui:'',noi:'',voi:'',loro:''};
+  const baseP = part.replace('/a','');
+  const pairs=[['io',h.io],['tu',h.tu],['lui/lei',h.lui],['noi',h.noi],['voi',h.voi],['loro',h.loro]];
+  return `<div class="conj-grid">${pairs.map(([p,a])=>{
+    let pform = isEss ? part+suf[p.split('/')[0].trim()] : part;
+    if(isEss && p==='lui/lei') pform = baseP+'o/a';
+    if(isEss && p==='noi') pform = baseP+'i/e';
+    if(isEss && p==='voi') pform = baseP+'i/e';
+    if(isEss && p==='loro') pform = baseP+'i/e';
+    return `<div class="conj-cell"><div class="conj-pro">${p}</div><div class="conj-v">${a} ${pform}</div></div>`;
+  }).join('')}</div>`;
+}
+const ppRulesHTML = `
+<div class="card"><div class="stitle">Regole del passato prossimo</div>
+<div class="rule-box"><strong>Struttura:</strong> ausiliare (avere/essere) al presente + participio passato<br>
+<strong>Con AVERE</strong> → verbi transitivi (che hanno un oggetto diretto): <em>Ho mangiato la pizza. Hai letto il libro.</em><br>
+<strong>Con ESSERE</strong> → verbi di moto, cambiamento di stato, riflessivi: <em>Sono andata a Roma. Si è alzata tardi.</em><br>
+<strong>Con ESSERE il participio concorda</strong> con il soggetto in genere e numero:<br>
+&nbsp;&nbsp;→ <em>Mario è arrivato. / Maria è arrivata. / Siamo arrivati (m.pl.) / Siamo arrivate (f.pl.)</em></div>
+<table><thead><tr><th>Tipo</th><th>Terminazione</th><th>Esempi</th></tr></thead><tbody>
+<tr><td>-are (reg.)</td><td>-ato</td><td>parlare→parlato, mangiare→mangiato, lavorare→lavorato</td></tr>
+<tr><td>-ere (reg.)</td><td>-uto</td><td>credere→creduto, ricevere→ricevuto</td></tr>
+<tr><td>-ire (reg.)</td><td>-ito</td><td>dormire→dormito, partire→partito, capire→capito</td></tr>
+<tr><td colspan="3"><strong>Participi irregolari più comuni:</strong></td></tr>
+<tr><td>essere</td><td>stato/a</td><td>Sono stata in Italia.</td></tr>
+<tr><td>avere</td><td>avuto</td><td>Ho avuto un problema.</td></tr>
+<tr><td>fare</td><td>fatto</td><td>Hai fatto la spesa?</td></tr>
+<tr><td>andare</td><td>andato/a</td><td>È andata a Roma.</td></tr>
+<tr><td>venire</td><td>venuto/a</td><td>Sono venuti subito.</td></tr>
+<tr><td>vedere</td><td>visto</td><td>Hai visto quel film?</td></tr>
+<tr><td>scrivere</td><td>scritto</td><td>Ha scritto una mail.</td></tr>
+<tr><td>leggere</td><td>letto</td><td>Ho letto il libro.</td></tr>
+<tr><td>mettere</td><td>messo</td><td>Ho messo il cappotto.</td></tr>
+<tr><td>prendere</td><td>preso</td><td>Ho preso un caffè.</td></tr>
+<tr><td>chiedere</td><td>chiesto</td><td>Ho chiesto informazioni.</td></tr>
+<tr><td>aprire</td><td>aperto</td><td>Ho aperto la finestra.</td></tr>
+<tr><td>dire</td><td>detto</td><td>Ha detto la verità.</td></tr>
+<tr><td>bere</td><td>bevuto</td><td>Ho bevuto troppo.</td></tr>
+<tr><td>rimanere</td><td>rimasto/a</td><td>Sono rimasta a casa.</td></tr>
+<tr><td>uscire</td><td>uscito/a</td><td>Siete usciti ieri?</td></tr>
+</tbody></table></div>
+<div class="card"><div class="stitle">Verbi con ESSERE — lista</div>
+<div class="rule-box">Mnemotecnica: verbi di <strong>moto</strong> (andare, venire, partire, arrivare, tornare, uscire, entrare, salire, scendere, cadere), <strong>stato</strong> (stare, rimanere, restare), <strong>cambiamento</strong> (nascere, morire, diventare, sembrare), <strong>piacere</strong>, e tutti i <strong>riflessivi</strong> (alzarsi, vestirsi...)</div>
+<div class="grid3">
+${['andare→andato/a','venire→venuto/a','partire→partito/a','arrivare→arrivato/a','tornare→tornato/a','uscire→uscito/a','entrare→entrato/a','salire→salito/a','scendere→sceso/a','cadere→caduto/a','stare→stato/a','rimanere→rimasto/a','restare→restato/a','nascere→nato/a','morire→morto/a','diventare→diventato/a','sembrare→sembrato/a','piacere→piaciuto/a'].map(v=>`<div class="mc"><div class="mc-it" style="font-size:13px">${v}</div></div>`).join('')}
+</div></div>
+<div class="card"><div class="stitle">Segnali temporali del passato prossimo</div>
+<div class="grid3">
+${[['ieri','ayer'],['ieri sera','ayer por la noche'],['stamattina','esta mañana'],['stamattina presto','esta mañana temprano'],['l\'altro ieri','anteayer'],['la settimana scorsa','la semana pasada'],['il mese scorso','el mes pasado'],['l\'anno scorso','el año pasado'],['due giorni fa','hace dos días'],['un\'ora fa','hace una hora'],['già','ya'],['non... ancora','todavía no']].map(([it,es])=>`<div class="mc"><div class="mc-it">${it}</div><div class="mc-es">${es}</div></div>`).join('')}
+</div></div>`;
+
+window.ci8=0;
+function buildConjPP(){
+  const v=allVerbs[window.ci8];
+  const aux=ppAuxFor(v[0]);
+  const part=ppParticiple(v[0]);
+  $('s8').innerHTML=
+    ppRulesHTML+
+    card(st('Conjugación interactiva — selecciona un verbo')+`<div class="vsel">${allVerbs.map((x,i)=>`<button class="${i===window.ci8?'on':''}" onclick="window.ci8=${i};buildConjPP()">${x[0]}</button>`).join('')}</div>`+
+      `<div class="rule-box" style="margin:10px 0 0">Ausiliare: <strong>${aux}</strong> &nbsp;|&nbsp; Participio: <strong>${part}</strong>${aux==='essere'?' &nbsp;|&nbsp; <em>participio concorda con il soggetto</em>':''}</div>`+
+      ppGrid(v[0]));
+}
+buildConjPP();
+
+// ═══════════════════════════════════════════════
+// s9 CONJ. IMPERFETTO
+// ═══════════════════════════════════════════════
+function impGrid(verb){
+  // imperfetto stems
+  const stems = {
+    essere:{io:'ero',tu:'eri',lui:'era',noi:'eravamo',voi:'eravate',loro:'erano'},
+    fare:{io:'facevo',tu:'facevi',lui:'faceva',noi:'facevamo',voi:'facevate',loro:'facevano'},
+    bere:{io:'bevevo',tu:'bevevi',lui:'beveva',noi:'bevevamo',voi:'bevevate',loro:'bevevano'},
+    dire:{io:'dicevo',tu:'dicevi',lui:'diceva',noi:'dicevamo',voi:'dicevate',loro:'dicevano'},
+    tradurre:{io:'traducevo',tu:'traducevi',lui:'traduceva',noi:'traducevamo',voi:'traducevate',loro:'traducevano'},
+  };
+  if(stems[verb]) return stems[verb];
+  // regular: drop -re, add endings
+  let stem = verb.slice(0,-2); // remove -re
+  if(verb.endsWith('are')) stem = verb.slice(0,-3)+'av'; // parl-av
+  else stem = verb.slice(0,-2)+'ev'; // prend-ev or dorm-iv
+  if(verb.endsWith('ire')) stem = verb.slice(0,-3)+'iv';
+  return {io:stem+'o',tu:stem+'i',lui:stem+'a',noi:stem+'amo',voi:stem+'ate',loro:stem+'ano'};
+}
+const impRulesHTML = `
+<div class="card"><div class="stitle">Regole dell'imperfetto</div>
+<div class="rule-box"><strong>Struttura:</strong> radice + desinenze dell'imperfetto<br>
+<strong>-are:</strong> parl<strong>avo</strong> / parl<strong>avi</strong> / parl<strong>ava</strong> / parl<strong>avamo</strong> / parl<strong>avate</strong> / parl<strong>avano</strong><br>
+<strong>-ere:</strong> legg<strong>evo</strong> / legg<strong>evi</strong> / legg<strong>eva</strong> / legg<strong>evamo</strong> / legg<strong>evate</strong> / legg<strong>evano</strong><br>
+<strong>-ire:</strong> dorm<strong>ivo</strong> / dorm<strong>ivi</strong> / dorm<strong>iva</strong> / dorm<strong>ivamo</strong> / dorm<strong>ivate</strong> / dorm<strong>ivano</strong><br>
+<strong>Irregolari:</strong> essere → ero/eri/era/eravamo/eravate/erano &nbsp;|&nbsp; fare → facevo/facevi... &nbsp;|&nbsp; dire → dicevo/dicevi... &nbsp;|&nbsp; bere → bevevo/bevevi...</div>
+<table><thead><tr><th>Uso</th><th>Esempio</th><th>Spagnolo</th></tr></thead><tbody>
+<tr><td>Azione abituale nel passato</td><td>Da piccola guardavo sempre la TV.</td><td>De pequeña siempre veía la TV.</td></tr>
+<tr><td>Stato o condizione passata</td><td>Ero molto stanca. Aveva fame.</td><td>Estaba muy cansada. Tenía hambre.</td></tr>
+<tr><td>Descrizione nel passato</td><td>La casa era grande e luminosa.</td><td>La casa era grande y luminosa.</td></tr>
+<tr><td>Azione in corso interrotta dal p.p.</td><td>Stavo studiando quando è arrivato.</td><td>Estaba estudiando cuando llegó.</td></tr>
+<tr><td>Età nel passato</td><td>Avevo 10 anni quando ho imparato a nuotare.</td><td>Tenía 10 años cuando aprendí a nadar.</td></tr>
+<tr><td>Ora nel passato</td><td>Erano le tre quando siamo usciti.</td><td>Eran las tres cuando salimos.</td></tr>
+</tbody></table></div>
+<div class="card"><div class="stitle">Imperfetto vs Passato Prossimo</div>
+<div class="rule-box">
+<strong>Imperfetto</strong> = sfondo, stato, abitudine, descrizione → risponde a "com'era? / cosa faceva di solito?"<br>
+<strong>Passato prossimo</strong> = evento puntuale, completato, interruzione → risponde a "cosa è successo? / cosa ha fatto?"
+</div>
+<table><thead><tr><th>Imperfetto</th><th>Passato prossimo</th></tr></thead><tbody>
+<tr><td>Studiavo ogni sera. (abitudine)</td><td>Ieri ho studiato fino a mezzanotte. (evento)</td></tr>
+<tr><td>Ero stanca. (stato)</td><td>Sono andata a letto presto. (azione)</td></tr>
+<tr><td>Faceva freddo. (descrizione)</td><td>Ha nevicato per tre giorni. (evento)</td></tr>
+<tr><td>Mentre dormivo... (azione in corso)</td><td>...è squillato il telefono. (interruzione)</td></tr>
+</tbody></table></div>
+<div class="card"><div class="stitle">Segnali temporali dell'imperfetto</div>
+<div class="grid3">
+${[['sempre','siempre'],['spesso','a menudo'],['di solito','normalmente'],['ogni giorno','cada día'],['ogni estate','cada verano'],['tutti i giorni','todos los días'],['da piccolo/a','de pequeño/a'],['quando ero bambino/a','cuando era niño/a'],['all\'epoca','en aquella época'],['prima','antes'],['una volta','antes/en otro tiempo'],['nei weekend','los fines de semana']].map(([it,es])=>`<div class="mc"><div class="mc-it">${it}</div><div class="mc-es">${es}</div></div>`).join('')}
+</div></div>`;
+
+window.ci9=0;
+function buildConjImp(){
+  const v=allVerbs[window.ci9];
+  const imp=impGrid(v[0]);
+  $('s9').innerHTML=
+    impRulesHTML+
+    card(st('Conjugación interactiva — selecciona un verbo')+`<div class="vsel">${allVerbs.map((x,i)=>`<button class="${i===window.ci9?'on':''}" onclick="window.ci9=${i};buildConjImp()">${x[0]}</button>`).join('')}</div>`+
+      cg(imp));
+}
+buildConjImp();
+
+
+// ═══════════════════════════════════════════════
 // s8 C'È / CI SONO
 // ═══════════════════════════════════════════════
-$('s8').innerHTML=
+$('s10').innerHTML=
   card(st("C'è / Ci sono — hay")+
     rule(`<strong>C'è</strong> + singolare = hay → <em>C'è un bar qui vicino.</em><br><strong>Ci sono</strong> + plurale = hay → <em>Ci sono molti studenti.</em><br><strong>Non c'è / Non ci sono</strong> = no hay → <em>Non c'è parcheggio. Non ci sono posti.</em><br><strong>C'è? / Ci sono?</strong> = ¿Hay? → <em>C'è il professore? Ci sono posti liberi?</em><br><strong>Dov'è? / Dove sono?</strong> = ¿Dónde está/están? → <em>Dov'è il bagno? Dove sono i miei occhiali?</em>`))+
   card(st('Esempi in contesto')+
@@ -513,7 +680,7 @@ inlineQ([
 // ═══════════════════════════════════════════════
 // s9 ARTICOLI
 // ═══════════════════════════════════════════════
-$('s9').innerHTML=
+$('s11').innerHTML=
   card(st('Articoli determinativi — il/lo/la/l\'/i/gli/le')+
     rule(`<strong>Regola:</strong> il/i → masc. consonante &nbsp;|&nbsp; lo/gli → masc. s+cons, z, gn, ps, x &nbsp;|&nbsp; l\'/ → m/f vocale &nbsp;|&nbsp; la/le → femminile<br><strong>Attenzione:</strong> si usa l'articolo con: titoli (<em>il professor Rossi</em>), nomi geografici (<em>l'Italia, il Po</em>), parti del corpo con possessivo (<em>mi lavo le mani</em>), lingua (<em>parlo l'italiano</em>)`)+
     tbl(['Artículo','N.','G.','Uso','Ejemplo'],[
@@ -552,7 +719,7 @@ inlineQ([
 // ═══════════════════════════════════════════════
 // s10 GENERE & PLURALE
 // ═══════════════════════════════════════════════
-$('s10').innerHTML=
+$('s12').innerHTML=
   card(st('Genere dei nomi — regole')+
     tbl(['Terminación','Género','Ejemplo','Plurale'],[
       ['–o','m.','libro, ragazzo, cane','–i: libri, ragazzi, cani'],
@@ -595,7 +762,7 @@ inlineQ([
 // ═══════════════════════════════════════════════
 // s11 AGGETTIVI
 // ═══════════════════════════════════════════════
-$('s11').innerHTML=
+$('s13').innerHTML=
   card(st('Concordanza aggettivi + posizione')+
     rule(`L'aggettivo concorda in genere e numero con il nome.<br><strong>Posizione normale:</strong> dopo il nome → <em>una ragazza simpatica, un libro interessante</em><br><strong>Prima del nome (valore affettivo/stilistico):</strong> bello, brutto, buono, cattivo, grande, piccolo, vecchio, giovane → <em>un bel giorno, una bella ragazza</em><br><strong>Bello davanti al nome</strong> segue le regole dell'articolo: bel/bello/bella/bell'/bei/begli/belle`)+
     tbl(['Tipo','M. sing.','F. sing.','M. pl.','F. pl.'],[
@@ -635,7 +802,7 @@ $('s11').innerHTML=
 // ═══════════════════════════════════════════════
 // s12 PRONOMI & AVVERBI
 // ═══════════════════════════════════════════════
-$('s12').innerHTML=
+$('s14').innerHTML=
   card(st('Pronomi personali soggetto')+
     tbl(['Italiano','Español','Nota'],[
       ['io','yo','si omette spesso in italiano'],
@@ -679,7 +846,7 @@ $('s12').innerHTML=
 // ═══════════════════════════════════════════════
 // s13 PREPOSIZIONI
 // ═══════════════════════════════════════════════
-$('s13').innerHTML=
+$('s15').innerHTML=
   card(st('Preposizioni semplici')+mcg([
     ['in','lugar, país, región','Vivo in Italia. Sono in casa.'],
     ['a','ciudad, destino, hora','Vado a Roma. Sono a scuola. Alle 9.'],
@@ -726,7 +893,7 @@ buildFill([
 // ═══════════════════════════════════════════════
 // s14 NUMERI & ORA
 // ═══════════════════════════════════════════════
-$('s14').innerHTML=
+$('s16').innerHTML=
   card(st('Numeri cardinali 0–1000')+
     `<div class="grid4">${[[0,'zero'],[1,'uno'],[2,'due'],[3,'tre'],[4,'quattro'],[5,'cinque'],[6,'sei'],[7,'sette'],[8,'otto'],[9,'nove'],[10,'dieci'],[11,'undici'],[12,'dodici'],[13,'tredici'],[14,'quattordici'],[15,'quindici'],[16,'sedici'],[17,'diciassette'],[18,'diciotto'],[19,'diciannove'],[20,'venti'],[21,'ventuno'],[22,'ventidue'],[23,'ventitré'],[28,'ventotto'],[30,'trenta'],[31,'trentuno'],[40,'quaranta'],[50,'cinquanta'],[60,'sessanta'],[70,'settanta'],[80,'ottanta'],[90,'novanta'],[100,'cento'],[101,'centouno'],[200,'duecento'],[500,'cinquecento'],[1000,'mille'],[2000,'duemila']].map(([n,w])=>`<div class="mc"><div class="mc-it">${w}</div><div class="mc-es">${n}</div></div>`).join('')}</div>`)+
   card(st('Numeri ordinali + date')+
@@ -759,7 +926,7 @@ $('s14').innerHTML=
 // ═══════════════════════════════════════════════
 // s15 LUOGHI
 // ═══════════════════════════════════════════════
-$('s15').innerHTML=card(st('Luoghi comuni + preposizione corretta')+mcg([
+$('s17').innerHTML=card(st('Luoghi comuni + preposizione corretta')+mcg([
   ["il supermercato",'supermercado','Vado al supermercato.'],
   ['il bar','bar/cafetería','Prendo un caffè al bar.'],
   ["l'EOI / la scuola",'la EOI / la escuela',"Sono all'EOI. Vado a scuola."],
@@ -793,7 +960,7 @@ $('s15').innerHTML=card(st('Luoghi comuni + preposizione corretta')+mcg([
 // ═══════════════════════════════════════════════
 // s16 ABBIGLIAMENTO
 // ═══════════════════════════════════════════════
-$('s16').innerHTML=
+$('s18').innerHTML=
   card(st('Abbigliamento — ropa')+mcg([
     ['la maglietta','la camiseta','una maglietta bianca'],
     ['la canottiera','la camiseta de tirantes','una canottiera estiva'],
@@ -860,7 +1027,7 @@ inlineQ([
 // ═══════════════════════════════════════════════
 // s17 FAMIGLIA
 // ═══════════════════════════════════════════════
-$('s17').innerHTML=card(st('La famiglia allargata')+mcg([
+$('s19').innerHTML=card(st('La famiglia allargata')+mcg([
   ['il padre / il papà','el padre/papá','Mio padre si chiama Marco.'],
   ['la madre / la mamma','la madre/mamá','Mia madre lavora in ufficio.'],
   ['il marito','el marido','Suo marito è architetto.'],
@@ -888,7 +1055,7 @@ $('s17').innerHTML=card(st('La famiglia allargata')+mcg([
 // ═══════════════════════════════════════════════
 // s18 PROFESSIONI
 // ═══════════════════════════════════════════════
-$('s18').innerHTML=
+$('s20').innerHTML=
   card(st('Come si esprime la professione')+
     rule(`<strong>Essere + professione</strong> (senza articolo!): <em>Sono insegnante. È medico.</em><br><strong>Fare + articolo + professione:</strong> <em>Faccio l'insegnante. Fa il medico.</em><br><strong>Lavorare come:</strong> <em>Lavoro come designer. Lavora come traduttrice.</em><br><strong>Lavorare in:</strong> <em>Lavoro in banca. Lavora in ospedale.</em><br><strong>Lavorare per:</strong> <em>Lavoro per una startup. Lavora per conto proprio.</em>`))+
   card(st('Professioni — lista completa')+mcg([
@@ -925,6 +1092,9 @@ $('s18').innerHTML=
 // ═══════════════════════════════════════════════
 // s19 QUIZ PRESENTE
 // ═══════════════════════════════════════════════
+$('s21').innerHTML=
+  card(st('Presente indicativo — ripasso rapido')+rule(`<strong>-are:</strong> parlo/parli/parla/parliamo/parlate/parlano<br><strong>-ere:</strong> prendo/prendi/prende/prendiamo/prendete/prendono<br><strong>-ire (normale):</strong> dormo/dormi/dorme/dormiamo/dormite/dormono<br><strong>-ire (-isc-):</strong> capisco/capisci/capisce/capiamo/capite/capiscono<br><strong>Irregolari chiave:</strong> essere, avere, andare, fare, venire, potere, volere, dovere, sapere, stare, uscire, tenere`))+
+  card(st('Quiz presente indicativo')+'<div id="q23"></div>');
 buildQ([
   {q:'Io ___ (essere) di Barcellona.',a:'sono',o:['sono','è','siamo','sei']},
   {q:'Lei ___ (parlare) italiano molto bene.',a:'parla',o:['parlo','parla','parlate','parliamo']},
@@ -946,11 +1116,35 @@ buildQ([
   {q:'"Cercare" — voi form:',a:'cercate',o:['cercate','cercano','cerchiate','cercare']},
   {q:'"Pagare" — tu form:',a:'paghi',o:['paghi','pagi','paghe','pagii']},
   {q:'"Tenere" — io form:',a:'tengo',o:['tengo','tenio','teno','tiene']},
-],'s19','pr');
+],'q21','pr');
 
 // ═══════════════════════════════════════════════
-// s20 QUIZ PASSATO
+// s20 PASSATO PROSSIMO — grammatica + quiz
 // ═══════════════════════════════════════════════
+$('s22').innerHTML=
+  card(st('Passato prossimo — formazione')+
+    rule(`<strong>Struttura:</strong> ausiliare (avere o essere) + participio passato<br><strong>Con AVERE:</strong> verbi transitivi → <em>Ho mangiato, hai letto, hanno scritto</em><br><strong>Con ESSERE:</strong> verbi di moto, stato, riflessivi, alcuni intransitivi → <em>Sono andato/a, è arrivata, siamo usciti</em><br><strong>Con ESSERE il participio concorda:</strong> sono andato (m. sing.) / sono andata (f. sing.) / siamo andati (m. pl.) / siamo andate (f. pl.)<br><strong>Segnali temporali:</strong> ieri, ieri sera, stamattina, la settimana scorsa, l'anno scorso, due giorni fa, già, non... ancora`))+
+  card(st('Participi passati irregolari')+tbl(['Infinito','Participio','Esempio'],[
+    ['essere','stato/a','Sono stata in Italia.'],
+    ['avere','avuto','Ho avuto un problema.'],
+    ['fare','fatto','Hai fatto la spesa?'],
+    ['andare','andato/a','È andata a Roma.'],
+    ['venire','venuto/a','Sono venuto subito.'],
+    ['vedere','visto','Hai visto quel film?'],
+    ['scrivere','scritto','Ha scritto una mail.'],
+    ['leggere','letto','Ho letto il libro.'],
+    ['mettere','messo','Ho messo il cappotto.'],
+    ['prendere','preso','Ho preso un caffè.'],
+    ['chiedere','chiesto','Ho chiesto informazioni.'],
+    ['rispondere','risposto','Ha risposto subito.'],
+    ['aprire','aperto','Ho aperto la finestra.'],
+    ['rimanere','rimasto/a','Sono rimasto a casa.'],
+    ['uscire','uscito/a','Siete usciti ieri?'],
+    ['tornare','tornato/a','Sono tornata tardi.'],
+    ['nascere','nato/a','Sono nata a Barcellona.'],
+    ['morire','morto/a','—'],
+  ]))+
+  card(st('Quiz passato prossimo')+'<div id="q22"></div>');
 buildQ([
   {q:'Ieri io ___ (mangiare) la pizza con gli amici.',a:'ho mangiato',o:['ho mangiato','sono mangiata','mangiavo','ho mangito']},
   {q:'Lei ___ (andare) a Roma la settimana scorsa.',a:'è andata',o:['ha andato','è andata','andava','è andato']},
@@ -967,11 +1161,25 @@ buildQ([
   {q:'Io mi ___ (alzarsi) tardissimo ieri.',a:'sono alzato/a',o:['mi sono alzato/a','ho alzato','mi alzavo','mi alzai']},
   {q:'Loro ___ (tornare) dall\'Italia.',a:'sono tornati',o:['hanno tornato','sono tornati','tornavano','tornano']},
   {q:'Ausiliare del passato di "rimanere":',a:'essere',o:['essere','avere','stare','fare']},
-],'s20','pa');
+],'q22','pa');
 
 // ═══════════════════════════════════════════════
-// s21 QUIZ IMPERFETTO
+// s21 IMPERFETTO — grammatica + quiz
 // ═══════════════════════════════════════════════
+$('s23').innerHTML=
+  card(st('Imperfetto — formazione')+
+    rule(`<strong>Formazione regolare:</strong><br>-are → -avo/-avi/-ava/-avamo/-avate/-avano &nbsp;→ <em>parlavo, parlavi, parlava...</em><br>-ere → -evo/-evi/-eva/-evamo/-evate/-evano &nbsp;→ <em>leggevo, leggevi, leggeva...</em><br>-ire → -ivo/-ivi/-iva/-ivamo/-ivate/-ivano &nbsp;→ <em>dormivo, dormivi, dormiva...</em><br><strong>Irregolari:</strong> essere → ero/eri/era/eravamo/eravate/erano &nbsp;|&nbsp; fare → facevo... &nbsp;|&nbsp; bere → bevevo... &nbsp;|&nbsp; dire → dicevo...`))+
+  card(st('Usi dell\'imperfetto')+tbl(['Uso','Esempio','Spagnolo'],[
+    ['Azione abituale nel passato','Da piccola guardavo sempre la TV.','De pequeña siempre veía la TV.'],
+    ['Stato o condizione passata','Ero molto stanca.','Estaba muy cansada.'],
+    ['Descrizione nel passato','La casa era grande e luminosa.','La casa era grande y luminosa.'],
+    ['Azione in corso interrotta','Stavo studiando quando è arrivato.','Estaba estudiando cuando llegó.'],
+    ['Abitudine passata','Ogni estate andavamo al mare.','Cada verano íbamos al mar.'],
+    ['Età nel passato','Avevo 10 anni quando...','Tenía 10 años cuando...'],
+  ]))+
+  card(st('Passato prossimo vs Imperfetto')+
+    rule(`<strong>Passato prossimo</strong> = acción puntual, completada, con límite temporal → <em>Ieri ho mangiato la pizza.</em><br><strong>Imperfetto</strong> = estado, hábito, descripción, acción en curso → <em>Da piccola mangiavo sempre la pizza.</em><br><strong>Insieme:</strong> imperfetto = sfondo, passato prossimo = evento → <em>Stavo leggendo (imp.) quando è arrivato (p.p.)</em>`))+
+  card(st('Quiz imperfetto')+'<div id="q23"></div>');
 buildQ([
   {q:'Quando ___ (essere) piccola abitavo a Madrid.',a:'ero',o:['ero','sono stata','fui','era']},
   {q:'Da bambina lei ___ (studiare) ogni pomeriggio.',a:'studiava',o:['studiò','ha studiato','studiava','studierà']},
@@ -987,7 +1195,7 @@ buildQ([
   {q:'"Stavamo guardando" = eravamo...',a:'in quel momento',o:['in quel momento','sempre','ieri','domani']},
   {q:'Uso dell\'imperfetto: azione abitual nel passato. Esempio corretto:',a:'Da piccola guardavo sempre la TV.',o:['Da piccola guardavo sempre la TV.','Ieri ho guardato la TV.','Ora guardo la TV.','Guarderò la TV.']},
   {q:'Imperfetto di "stare" per "tu":',a:'stavi',o:['stavi','stesti','sei stato','stai']},
-],'s21','im');
+],'q23','im');
 
 // ═══════════════════════════════════════════════
 // s22 FLASHCARD — categorie
@@ -1160,7 +1368,7 @@ function renderFlash(){
     </div>`;
 }
 
-$('s22').innerHTML=`
+$('s24').innerHTML=`
   <div class="card">
     <div class="stitle">Categoria</div>
     <div id="flash-cat-bar" class="flash-cats"></div>
